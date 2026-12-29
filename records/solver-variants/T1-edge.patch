@@ -1,0 +1,35 @@
+--- a/independent/check.cpp
++++ b/independent/check.cpp
+@@ -205,7 +205,7 @@
+         s.known.push_back({j, i, band()});
+     }
+     need(s.known[0].j == 0 && s.known[0].g == 0 && s.vacuum().lo > frac(-1, 12) &&
+-             s.vacuum().hi < 0,
++             s.vacuum().hi <= 0,
+          "invalid vacuum");
+     for (int n = integer(0, int(s.known.size()) - 1); n; --n)
+         s.deltas.push_back(band());
+--- a/src/iterative_modular_bootstrap/proof.py
++++ b/src/iterative_modular_bootstrap/proof.py
+@@ -136,7 +136,7 @@
+         assert all(x > self.mu[0] for x in self.mu[1:])
+         self.coef = self.weights[len(rows) :]
+         self.amin, self.amax = map(a, vac(st))
+-        assert 0 > self.amax and self.amin > -1
++        assert 0 >= self.amax and self.amin > -1
+         # Unlisted long scalars can reach u0. The threshold for the
+         # proof is u >= Delta_min + u0, with Delta_min allowed to be zero.
+         assert Q(st["cut"]) > 0 or (Q(st["cut"]) == 0 and st.get("unranked"))
+--- a/src/iterative_modular_bootstrap/spec.py
++++ b/src/iterative_modular_bootstrap/spec.py
+@@ -74,8 +74,8 @@
+     _fields(problem, PROBLEM_KEYS, ("c", "dc", "centers", "cut"))
+     c = rational(problem["c"], "c")
+     dc = rational(problem["dc"], "dc")
+-    if not dc > 0 or not 1 < c - dc < c + dc < 2:
+-        raise ValueError("Require a positive half-width and a charge range strictly inside (1,2)")
++    if not dc > 0 or not 1 <= c - dc < c + dc < 2:
++        raise ValueError("Require a positive half-width and a range in [1,2) for the one-sided limit")
+     cut = rational(problem["cut"], "cut")
+     if not 0 < cut <= 3:
+         raise ValueError("Scalar cutoff must be in (0,3]")

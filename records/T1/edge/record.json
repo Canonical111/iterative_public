@@ -1,0 +1,37 @@
+{
+  "pin": "c570bdb5f6ce4f259559a4bb3409de4cefc2ff7a",
+  "window": [
+    1000000,
+    1010000
+  ],
+  "scalar_gap": 50000,
+  "scale": 1000000,
+  "root": "605942",
+  "inputs": [
+    "605948"
+  ],
+  "path": [
+    "605949",
+    "s605958",
+    "605960",
+    "605972",
+    "606005"
+  ],
+  "audits": [
+    "605957",
+    "605971",
+    "605999",
+    "606019"
+  ],
+  "diagnostic": [
+    "605993"
+  ],
+  "endpoint": "right_limit",
+  "spin_one": "unitarity",
+  "remaining": 8,
+  "analysis": [
+    "606027"
+  ],
+  "sphere": "606027",
+  "physical_remaining": 0
+}

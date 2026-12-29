@@ -1,0 +1,89 @@
+plan,round,kind,explanation,job,audit
+lab0000,5,shifted dimension,"Projected twisted sector, |J| = 0, rank 1. Its shifted dimension must satisfy both u ≥ 0.0579166 and u ≤ -0.2464732.",603142,603191
+lab0001,2,current count,"Odd sector, |J| = 1. The current multiplicity must be at least 61 and at most -60.",603142,603146
+lab0011,3,negative count,"Even sector, |J| = 0. The upper bound on a nonnegative residual count is -192 up to u = 1.04791666.",603142,603191
+lab0100,3,negative count,"Odd sector, |J| = 0. The upper bound on a nonnegative residual count is -51 up to u = 0.50191666.",603142,603191
+lab0101,2,count,"Projected twisted sector, |J| = 1. The required additional count is at least 1 at u < 2671/2400 and at most 0 at u ≤ 3043/2400.",603142,603191
+lab0111,4,negative count,"Odd sector, |J| = 0. The upper bound on a nonnegative residual count is -270 up to u = 2.43791666.",603142,603191
+m6x,8,central charge,The inequalities require both c ≥ 1.56439 and c ≤ 1.1390999.,603157,603232
+lab0010x,6,negative count,"Odd sector, |J| = 1. The upper bound on a nonnegative residual count is -5 up to u = 2.16791666.",603176,603191
+mx000010,1,central charge,The inequalities require both c ≥ 1.295888 and c ≤ 1.145.,603176,603191
+mx010101,1,central charge,The inequalities require both c ≥ 1.1805663 and c ≤ 1.145.,603176,603191
+mx100110,1,central charge,The inequalities require both c ≥ 1.6302969 and c ≤ 1.145.,603176,603191
+mx101111,1,central charge,The inequalities require both c ≥ 1.2633282 and c ≤ 1.145.,603176,603191
+mx111100,3,current count,"Odd sector, |J| = 1. The current multiplicity must be at least 0 and at most -13.",603176,603191
+mx000011,1,central charge,The inequalities require both c ≥ 1.3907127 and c ≤ 1.145.,603181,603232
+mx000100,1,central charge,The inequalities require both c ≥ 1.4311957 and c ≤ 1.145.,603181,603232
+mx000101,1,central charge,The inequalities require both c ≥ 1.6354942 and c ≤ 1.145.,603181,603232
+mx000110,1,central charge,The inequalities require both c ≥ 1.9428835 and c ≤ 1.145.,603181,603232
+mx000111,1,central charge,The inequalities require both c ≥ 2.1782335 and c ≤ 1.145.,603181,603232
+mx001000,4,central charge,The inequalities require both c ≥ 4.0250492 and c ≤ 1.145.,603181,603232
+mx001001,4,central charge,The inequalities require both c ≥ 2.7264526 and c ≤ 1.145.,603181,603232
+mx001101,3,count,"Projected twisted sector, |J| = 1. The required additional count is at least 2 at u < 3283/2400 and at most 0 at u ≤ 3811/2400.",603181,603232
+mx001110,3,negative count,"Odd sector, |J| = 0. The upper bound on a nonnegative residual count is -1 up to u = 0.86792553.",603181,603232
+mx001111,1,central charge,The inequalities require both c ≥ 1.2509818 and c ≤ 1.145.,603181,603232
+mx010000,4,central charge,The inequalities require both c ≥ 1.7443042 and c ≤ 1.145.,603181,603232
+mx010011,4,central charge,The inequalities require both c ≥ 1.148759 and c ≤ 1.145.,603181,603232
+mx010100,4,central charge,The inequalities require both c ≥ 1.9709238 and c ≤ 1.145.,603181,603232
+mx010110,1,central charge,The inequalities require both c ≥ 1.3163138 and c ≤ 1.145.,603181,603232
+mx010111,1,central charge,The inequalities require both c ≥ 1.5618766 and c ≤ 1.145.,603181,603232
+mx011000,3,count,"Odd sector, |J| = 1. The required additional count is at least 1 at u < 115/96 and at most 0 at u ≤ 3283/2400.",603181,603232
+mx011001,3,count,"For odd spin-one primaries, the count at u < 115/96 must exceed 0.0849. Even including the endpoint, the count is below 0.9020. No integer is possible.",603181,603232
+mx011010,4,central charge,The inequalities require both c ≥ 5.3610698 and c ≤ 1.145.,603181,603232
+mx011011,4,central charge,The inequalities require both c ≥ 2.707213 and c ≤ 1.145.,603181,603232
+mx100000,1,central charge,The inequalities require both c ≥ 1.233072 and c ≤ 1.145.,603181,603232
+mx100001,1,central charge,The inequalities require both c ≥ 1.194149 and c ≤ 1.145.,603181,603232
+mx100010,1,central charge,The inequalities require both c ≥ 1.3602785 and c ≤ 1.145.,603181,603232
+mx100011,1,central charge,The inequalities require both c ≥ 1.4615209 and c ≤ 1.145.,603181,603232
+mx100100,2,central charge,The inequalities require both c ≥ 1.1478589 and c ≤ 1.145.,603181,603232
+mx100101,1,central charge,The inequalities require both c ≥ 1.2441664 and c ≤ 1.145.,603181,603232
+mx100111,1,central charge,The inequalities require both c ≥ 1.7604747 and c ≤ 1.145.,603181,603232
+mx101000,1,central charge,The inequalities require both c ≥ 1.5429559 and c ≤ 1.145.,603181,603232
+mx101001,1,central charge,The inequalities require both c ≥ 1.3792831 and c ≤ 1.145.,603181,603232
+mx101010,3,count,"Projected twisted sector, |J| = 0. The required additional count is at least 2 at u < 67/96 and at most 1 at u ≤ 2083/2400.",603181,603232
+mx101011,3,count,"Projected twisted sector, |J| = 0. The required additional count is at least 2 at u < 67/96 and at most 1 at u ≤ 2083/2400.",603181,603232
+mx101100,3,current count,"Even sector, |J| = 1. The current multiplicity must be at least 19 and at most -19.",603181,603232
+mx101101,3,negative count,"Odd sector, |J| = 1. The upper bound on a nonnegative residual count is -19 up to u = 1.88791666.",603181,603232
+mx101110,1,central charge,The inequalities require both c ≥ 1.147463 and c ≤ 1.145.,603181,603232
+mx110000,1,central charge,The inequalities require both c ≥ 1.2739503 and c ≤ 1.145.,603181,603232
+mx110001,1,central charge,The inequalities require both c ≥ 1.1894118 and c ≤ 1.145.,603181,603232
+mx110010,3,count,"Projected twisted sector, |J| = 0. The required additional count is at least 2 at u < 2083/2400 and at most 1 at u ≤ 2083/2400.",603181,603232
+mx110011,2,central charge,The inequalities require both c ≥ 1.144449 and c ≤ 1.1440345.,603181,603232
+mx110101,4,central charge,The inequalities require both c ≥ 1.238375 and c ≤ 1.145.,603181,603232
+mx110110,1,central charge,The inequalities require both c ≥ 1.2934174 and c ≤ 1.145.,603181,603232
+mx110111,1,central charge,The inequalities require both c ≥ 1.3941168 and c ≤ 1.145.,603181,603232
+mx111000,1,central charge,The inequalities require both c ≥ 1.7941499 and c ≤ 1.145.,603181,603232
+mx111001,1,central charge,The inequalities require both c ≥ 1.5721356 and c ≤ 1.145.,603181,603232
+mx111010,1,central charge,The inequalities require both c ≥ 1.1604381 and c ≤ 1.145.,603181,603232
+mx111011,3,count,"Odd sector, |J| = 0. The required additional count is at least 1 at u < 2083/2400 and at most 0 at u ≤ 2083/2400.",603181,603232
+mx111101,3,current count,"Even sector, |J| = 1. The current multiplicity must be at least 17 and at most -17.",603181,603232
+tube16_07,9,shifted dimension,"Odd sector, |J| = 0, rank 1. Its shifted dimension must satisfy both u ≥ 0.0879295 and u ≤ 0.0798814.",603202,603269
+tube16_08,7,shifted dimension,"Projected twisted sector, |J| = 1, rank 2. Its shifted dimension must satisfy both u ≥ 1.8079166 and u ≤ -6.0876106.",603202,603254
+tube16_03,9,shifted dimension,"Projected twisted sector, |J| = 0, rank 3. Its shifted dimension must satisfy both u ≥ 0.6774688 and u ≤ -0.7585644.",603202,603298
+tube16_04,9,central charge,The inequalities require both c ≥ 1.7030128 and c ≤ 1.1367583.,603202,603306
+mx001010x,5,central charge,The inequalities require both c ≥ 11.6085432 and c ≤ 1.140123.,603210,603254
+mx001011x,5,central charge,The inequalities require both c ≥ 2.574695 and c ≤ 1.145.,603210,603254
+mx010001x,5,central charge,The inequalities require both c ≥ 4.2688748 and c ≤ 1.145.,603210,603254
+mx010010x,5,central charge,The inequalities require both c ≥ 5.7819946 and c ≤ 1.145.,603210,603254
+mx011100x,5,central charge,The inequalities require both c ≥ 1.1915841 and c ≤ 1.1433109.,603210,603254
+mx011101x,5,central charge,The inequalities require both c ≥ 2.382329 and c ≤ 1.145.,603210,603254
+mx011110x,6,central charge,The inequalities require both c ≥ 1.2716157 and c ≤ 1.119234.,603210,603254
+mx011111x,5,central charge,The inequalities require both c ≥ 2.2002307 and c ≤ 1.1358438.,603210,603254
+mx110100x,10,shifted dimension,"Projected twisted sector, |J| = 0, rank 1. Its shifted dimension must satisfy both u ≥ 0.0759166 and u ≤ -0.0832628.",603210,603269
+mx000001x,8,shifted dimension,"Even sector, |J| = 1, rank 1. Its shifted dimension must satisfy both u ≥ 1.6006572 and u ≤ 1.2662537.",603210,603254
+mx001100x,5,central charge,The inequalities require both c ≥ 2.1841036 and c ≤ 1.145.,603210,603254
+mx111110x,7,central charge,The inequalities require both c ≥ 1.4575792 and c ≤ 1.1342746.,603210,603269
+tube16_06,8,shifted dimension,"Projected twisted sector, |J| = 1, rank 2. Its shifted dimension must satisfy both u ≥ 1.8985593 and u ≤ -4.2090049.",603223,603298
+tube16_05,7,shifted dimension,"Projected twisted sector, |J| = 2, rank 1. Its shifted dimension must satisfy both u ≥ 2.1327756 and u ≤ 0.5150603.",603223,603360
+ph1000,3,negative count,"Even sector, |J| = 0. The upper bound on a nonnegative residual count is -19 up to u = 1.66791666.",603326,603360
+ph1001,4,central charge,The inequalities require both c ≥ 1.159898 and c ≤ 1.145.,603326,603373
+ph1010,6,central charge,The inequalities require both c ≥ 1.3240823 and c ≤ 1.145.,603326,603427
+ph1011,4,count,"Odd sector, |J| = 0. The required additional count is at least 1 at u < 11063/12000 and at most 0 at u ≤ 12023/12000.",603326,603427
+tube16_01x,11,central charge,The inequalities require both c ≥ 1.1211507 and c ≤ 1.1200677.,603343,603400
+tube16_09x,11,central charge,The inequalities require both c ≥ 1.2313108 and c ≤ 1.1436008.,603343,603427
+tube16_02x,11,central charge,The inequalities require both c ≥ 1.2298892 and c ≤ 1.1225826.,603375,603438
+tube16_10x,11,shifted dimension,"Twisted defect sector, |J| = 1/2, rank 1. Its shifted dimension must satisfy both u ≥ 1.1473787 and u ≤ 0.5607832.",603375,603427
+tube16_11x,11,shifted dimension,"Twisted defect sector, |J| = 1/2, rank 1. Its shifted dimension must satisfy both u ≥ 0.5382866 and u ≤ 0.172431.",603375,603449
+tube16_12x,12,central charge,The inequalities require both c ≥ 1.2290531 and c ≤ 1.145.,603375,603459
+tube16_14x,14,central charge,The inequalities require both c ≥ 1.1534448 and c ≤ 1.1444085.,603378,603449
+tube16_13x,12,moment,"Projected twisted sector, |J| = 0. The mean squared normalized coordinate of ranks 4 and 5 must be at least 0.5379727 and at most 0.4044613.",603378,603438

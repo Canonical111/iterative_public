@@ -1,0 +1,498 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[a4paper,left=24mm,right=24mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{112E41}
+\definecolor{blue}{HTML}{015E6F}
+\usepackage[colorlinks=true,allcolors=blue,pdfauthor={},pdftitle={A sphere obstruction near c=1}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\sffamily\color{blue}Torus and sphere crossing}
+\fancyhead[R]{\small\sffamily\color{blue}The limit $c\to1^+$}
+\fancyfoot[C]{\small\sffamily\color{blue}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt}
+\newcommand{\parttitle}[1]{{\Large\bfseries\sffamily\color{ink}#1\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\p}{\phi}
+\newcommand{\D}{\Delta}
+\newcommand{\db}{\bar D}
+\newcommand{\U}{\mathcal{L}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\Huge\color{ink}A sphere obstruction near $c=1$\par}
+\medskip
+{\large\color{blue}How a nearly chiral vector tests a candidate torus spectrum\par}
+\medskip
+
+Consider a compact, unitary, bosonic two-dimensional CFT with $c_L=c_R=c$ and
+a unique vacuum. A nonanomalous internal $\mathbb Z_2$ acts on the local spectrum.
+We assume equal multiplicities at opposite spins in each sector and an unchanged
+torus partition function after gauging. The only spectral input of the modular
+calculation is a gap $\D_1\ge 0.05$ to the lightest nonvacuum scalar Virasoro
+primary. All dimensions here are the sum of the two weights. Spin is their
+difference.
+
+\lead{Result.} Under these hypotheses the modular calculation and the sphere
+test together exclude $1<c\le1.01$. The modular calculation together with the unitarity exclusion of exact
+spin-one currents leaves eight cases. Sections 1 to 3 derive the sphere test with a simple common
+choice of coefficients. Sections 4 and 5 use two more efficient choices
+to cover the eight cases. The last section explains the endpoint.
+
+\lead{Why a separate test is useful.}
+The modular constraints have formal solutions at the endpoint of the
+$c>1$ character formulas, as shown on page~\pageref{circle}. They explain why
+intervals can keep shrinking toward $1$ without the last modular case closing.
+The argument here uses a local four-point function. It applies uniformly down
+to arbitrarily small positive $c-1$.
+
+\lead{A sufficient criterion.}
+The following list of properties is inconsistent with sphere crossing for
+$1<c\le1.01$. Even and odd refer to the internal symmetry. The list
+refers to local Virasoro primaries.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Odd scalars & One $\p$ of dimension $d\in[0.05,0.15]$, all others at least $0.35$ \\
+Even scalars & Every nonvacuum one has dimension at least $3d$ \\
+Odd spin $+1$ & Every dimension obeys $|\D-(1+d)|\ge0.07$ \\
+Even spin $+1$ & A field $j$ with $1\le\D_j\le1+10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are consequences to check on a modular case. They are never imposed
+on the modular search. The sphere criterion needs neither self-gauging nor
+any prior value of an OPE coefficient. We set
+\[
+ h=d/2,\qquad (h_\p,\bar h_\p)=(h,h),\qquad
+ (h_j,\bar h_j)=(a,b)=(1+b,b),\qquad 0\le b\le 5\cdot10^{-10}.
+\]
+Use a Hermitian radial basis with both two-point functions normalized to
+one at unit separation. Conjugation in radial quantization preserves both
+weights. The scalar is unique in its sector, and a real combination suffices
+if there are several vectors.
+
+\lead{Mechanism.}
+In $j\times\p$ the entire $\p$ family is absent because a three-point
+function of two identical scalars with an odd-spin primary vanishes.
+A vector at $\D=1+d$ would fill the missing low spin-one contribution,
+but the odd spectrum has a gap around that dimension. In the crossed
+channel, $j$ has very small right weight. Positivity and diagonal crossing
+then bound the total contribution of states with right-moving excitations.
+One differential operator separates the two channels by a strict margin.
+All estimates below include the infinite descendant and primary sums.
+
+\newpage
+\parttitle{1. A positive functional in the mixed channel}
+Write $D=z\partial_z$, $\db=\bar z\partial_{\bar z}$ and $t=\sqrt{2}$. Evaluate
+derivatives at $z=\bar z=1/2$. Define
+\begin{align}
+ F &= z^a\bar z^b\langle\p(\infty)j(1)j(z,\bar z)\p(0)\rangle,\\
+ \U &=D-3.78-t\db+1200\,\db^2.
+ \label{functional}
+\end{align}
+We can differentiate the two variables independently by analytic continuation
+of the convergent Euclidean OPE near the symmetric point.
+
+Use $\rho=\rho(z)=z/(1+\sqrt{1-z})^2$ on the left and ordinary $\bar z$
+on the right. In the $j\times\p$ channel,
+\begin{equation}
+ F=\frac{(1+\rho)^{2a}}{(1-\rho)^{2(a-h)}}
+ \sum_{u,v} A_{uv}\,\rho^{u-h}\bar z^{v-h},
+ \qquad A_{uv}\ge 0 .
+ \label{mixed}
+\end{equation}
+Here $u,v$ include all global descendants. To see the sign for this particular
+choice of variables, decompose into global primaries of weights $U,V$ in
+an orthonormal basis. Radial conjugation relates the two pairs in the
+unrearranged four-point function, giving squared matrix elements.
+Each block factors into two chiral functions \cite[Eq.~(10)]{osborn}.
+The right factor is
+$\bar z^{V-h}{}_2F_1(V+b-h,V+b-h;2V;\bar z)$, whose Taylor coefficients
+are nonnegative. With $\delta=a-h$ the left factor equals
+\begin{align}
+ &z^{U-h}{}_2F_1(U+\delta,U+\delta;2U;z) \nonumber\\
+ &\qquad =
+ \frac{(1+\rho)^{2a}(4\rho)^{U-h}}{(1-\rho)^{2\delta}}
+ \sum_{n\ge0}\frac{n!\,\rho^n}{(2U)_n}
+ \left([w^n](1-w)^{-U-\delta}(1+w)^{-U+\delta}\right)^2 .
+ \label{sl}
+\end{align}
+Indeed, place the four insertions at $-1,1,\rho,-\rho$ in this chiral factor
+\cite{radial}. The map $x\mapsto 2(x+\rho)/[(1+\rho)(x+1)]$ restores
+$\infty,1,z,0$. Its Jacobians give the prefactor after taking out the leading
+power. Expanding the three-point function of the pair at $1,-1$ gives the
+coefficient inside the square. The squared norm of $L_{-1}^n|U\rangle$ is
+$n!(2U)_n$, where $(x)_n$ is the rising factorial. Null descendants are
+omitted. A zero weight can contribute only for equal weights on that side.
+
+Let $J=u-v$ and $q=v-h$. Dividing the action of \eqref{functional} on one
+positive term of \eqref{mixed} by that term gives
+\[
+ a-(2-t)h-3.78+tJ+1200q^2.
+\]
+Here $D\log\rho=t$. The expression is greater than $0.004$ for every
+contributing state. For $J\ge2$ this follows by dropping the square.
+For $J=1$ we have $|q|\ge0.035$ and for $J=0$ we have $q\ge0.10$.
+Indeed, an odd primary of spin zero other than $\p$ has $v\ge0.175$.
+An odd spin-one primary obeys the specified separation. Any spin reduction by
+a descendant raises the right weight by at least one, and primaries of
+negative spin already have $v\ge1$. For $J\le-1$, $q\ge -J-h$
+suffices. Thus $\U F\ge0$.
+
+\newpage
+\parttitle{2. Diagonal crossing gives moment bounds}
+Put $x=1-z$, $y=1-\bar z$. In the crossed channel write
+\begin{equation}
+ F=z^a\bar z^b x^{-2a}y^{-2b}\!
+ \sum_{r,s} B_{rs}
+ \left(\frac{\rho(x)}{\rho_*}\right)^r
+ \left(\frac{\rho(y)}{\rho_*}\right)^s,
+ \qquad \rho_*=\rho(1/2)=3-2t .
+ \label{cross}
+\end{equation}
+For $k=j,\p$ let $G_k(x,y)$ be the corresponding reduced identical four-point
+function, obtained by multiplying the correlator at $\infty,1,(x,y),0$
+by $x^{2h_k}y^{2\bar h_k}$. Use $C_{k,rs}$ for its coefficients in the same
+radial basis and $G_k$ without arguments for its value at the symmetric point.
+
+Here $r,s$ are left and right weights of individual states in that expansion.
+Degeneracy labels are implicit. The pair states for $jj$ and $\p\p$ give a
+positive semidefinite Gram matrix at each pair of weights. In particular
+\[
+ G_k=\sum C_{k,rs},\qquad C_{k,rs}\ge0,\quad
+ |B_{rs}|^2\le C_{j,rs} C_{\p,rs},\quad C_{k,00}=B_{00}=1 .
+\]
+One can also read this off from \eqref{sl} with $\delta=0$.
+Only even spin $r-s$ occurs. Identical bosonic pairs exchange even-spin
+primaries, and the symmetric radial expansion adds even powers on each side.
+The stress tensor $T$ can be split off even if other fields have the same
+weights. Its norm $c/2$ and the primary Ward identity \cite{ginsparg} give
+\begin{equation}
+ C_{j,T}=\frac{2a^2}{c}(4\rho_*)^2>0.93,\qquad
+ B_T=\frac{2ah}{c}(4\rho_*)^2>0.023 .
+ \label{ward}
+\end{equation}
+
+\lead{First moments.}
+Identical crossing makes $e^{-h_k w}G_k(x,1/2)$ even in
+$w=\log[x/(1-x)]$, with the same property on the right. Hence
+\begin{equation}
+ \sum r C_{k,rs}=t h_k G_k,\qquad \sum s C_{k,rs}=t\bar h_k G_k .
+ \label{first}
+\end{equation}
+Every nonvacuum term has $r+s\ge3d$. The scalar gap gives this in the
+scalar sector, nonzero spin has $r+s\ge1$, and vacuum descendants start
+at level two. Moreover $r<2$ implies $s\ge r$ by even spin. Thus every
+nonvacuum term obeys either $r\ge2$ or $s\ge\eta=0.075$. Using the identity
+coefficient and \eqref{first} gives
+\begin{equation}
+ G_\p\le\frac{1}{1-t/3}<1.90,\qquad
+ G_j\le\frac{1}{1-a/t-tb/\eta}<3.42 .
+ \label{norms}
+\end{equation}
+
+\lead{Third moments.}
+On either side of the scalar correlator put $\ell=r/t$ or $s/t$ and
+$M_n=\sum \ell^n C_{\p,rs}$. The first three derivatives of $\log\rho(x)$
+with respect to $w$ at zero are $1/t,-1/(4t),-1/(16t)$. The vanishing
+third derivative of the even function above yields
+\begin{equation}
+ M_1=h G_\p,\qquad
+ M_3=(3/4+3h)M_2+(1/16-3h/4-2h^2)M_1 .
+ \label{third}
+\end{equation}
+These equalities use the full symmetric point correlators on both sides.
+
+
+\newpage
+\parttitle{3. A negative value in the crossed channel}
+Let $P=z^a\bar z^b x^{-2a}y^{-2b}$ at the symmetric point, and put $A=1200$.
+Differentiating \eqref{cross} there gives
+\begin{align}
+ P^{-1}\U F &=\sum_{r,s} \big[-\lambda-tr+A\,s(2s-\gamma)\big] B_{rs},\\
+ \lambda &=3.78-3a+3tb-A(9b^2+4b),\qquad
+ \gamma=(3/2+6b)t-2/A .
+ \label{coeff}
+\end{align}
+For example $\db\log\rho(y)=-t$ and $\db^2\log\rho(y)=-3t/2$.
+We have $0.779<\lambda\le0.780$. The identity and the holomorphic stress
+tensor already give an upper bound of $-0.779-(0.779+2t)\,0.023$ on their
+combined contribution. To bound the rest we take absolute values, allowing
+either sign for every unknown product.
+
+\lead{Terms with $r\ge2$, apart from $T$.}
+Using \eqref{ward} and \eqref{first} we have
+$\sum_{r\ge2}'tr C_{j,rs}\le 2aG_j-2t C_{j,T}<4.22$.
+For the scalar use $\ell=r/t$. Equation \eqref{third} gives
+\[
+ \sum\ell(\ell-1/2)^2 C_{\p,rs}
+ \le (5/16-3h/4-2h^2)hG_\p ,
+\]
+since the coefficient of $M_2$ is $3h-1/4<0$. On $r\ge2$,
+$\ell\ge t$. Consequently $\sum_{r\ge2}tr C_{\p,rs}<0.084$ by
+\eqref{norms} and $h\le0.075$. Cauchy--Schwarz yields
+\[
+ \sum_{r\ge2}'(\lambda+tr)|B_{rs}|
+ \le (1+0.780/(2t))\sqrt{4.22\cdot0.084}<0.770 .
+\]
+
+\lead{Remaining nonvacuum terms with $r<2$.}
+Use $s\ge\eta$ in the right first moment for $j$ to obtain
+\[
+ \sum_{r<2,\ r+s>0}(\lambda+tr)|B_{rs}|
+ \le (0.780+2t)\sqrt{tbG_jG_\p/\eta}<0.001 .
+\]
+
+\lead{Right derivatives for the full sum.}
+With $\ell=s/t$, Eq.~\eqref{third} implies
+\[
+ \sum s(2s-\gamma)^2 C_{\p,rs}\le 5.01 \sum s C_{\p,rs}.
+\]
+Indeed $t(3/4+3h)\le\gamma$ makes the coefficient of $M_2$ nonpositive
+and $\gamma^2+1/2<5.01$. Thus
+\[
+ A\sum s |2s-\gamma|\,|B_{rs}|
+ \le A\sqrt{10.02\,b h G_jG_\p}<0.060 .
+\]
+Adding the three error bounds gives the contradiction
+\[
+ \boxed{\,0\le P^{-1}\U F
+ < -0.779-(0.779+2t)\,0.023 +0.770+0.001+0.060<-0.030\,}.
+\]
+The file \texttt{src/sphere.py} verifies the inequalities by rational arithmetic
+with $1.414213562<t<1.414213563$ and by squaring nonnegative bounds.
+
+\newpage
+\parttitle{4. Applying the test to the eight modular cases}\label{actual}
+The modular search bounds nonnegative integer multiplicities by continuous
+linear functionals, branches on all consistent integer counts, and bounds
+the dimensions inside each branch. Every inequality includes all spins and the full
+large-dimension tail. We use generic $c>1$ characters on the closed
+numerical envelope $[1,1.01]$. A short local current at $\D=1$ is
+removed separately as described on page~\pageref{shorts}. The search
+keeps long representations arbitrarily close to this threshold.
+
+The 960-bit MPFR calculation checks 9,458 uses of inequalities. After the
+last subdivision, the derivative orders at the two elliptic points
+$i$ and $e^{2\pi i/3}$ reach $(33,25)$. The last eight modular cases
+require $1<c\le 1.000000023864$. They obey one of the following two
+sets of conditions. All cutoffs here round outwards. Each column suffices
+for a contradiction independently.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & L (two cases) & H (six cases)\\
+\midrule
+Unique light odd scalar $d$ & $[0.05,0.06]$ & $[0.104,0.13]$ \\
+Other odd scalars & $\D\ge0.35$ & $\D\ge0.47$ \\
+Even nonvacuum scalars & $\D\ge3d$ & $\D\ge0.41$ \\
+Odd spin one & $\D\ge 1.29$ & $\D\le1.017$ or $\D\ge1.9$ \\
+Odd spin two & Unrestricted & $\D\ge2.268$\\
+Even spin two primaries & Unrestricted & $\D\ge2.33$\\
+One even vector, $b=(\D_j-1)/2$ & $b\le2\cdot10^{-8}$ & $b\le3.05\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $T$ is a vacuum descendant, so the even spin-two bound does
+not restrict $T$. The input to these tests is the whole allowed range of
+each dimension. No midpoint or least-squares fit is used.
+
+We vary only the coefficients in \eqref{functional} and \eqref{coeff}.
+The operator, its mixed response and its crossed response are
+\begin{align*}
+ \U&=D-\alpha-(t+K)\db+A\db^2,\\
+ R_{\rm mixed}&=a-(2-t)h-\alpha+tJ+Aq^2-Kq,\\
+ R_{\rm crossed}&=-\lambda-tr+A s(2s-\gamma),\\
+ \lambda&=\alpha-3a+3b(t+K)-A(9b^2+4b),\\
+ \gamma&=(3/2+6b)t-(2+tK)/A .
+\end{align*}
+
+\lead{L.}
+Take $(\alpha,K,A)=(3.78,0,140)$. At $J=1$ we now have $q\ge0.115$,
+and at $J=0$ we have $q\ge0.145$. All mixed responses exceed $0.030$.
+The estimates of Section 3 apply with $\lambda>0.779$.
+The three upper bounds on the errors become $0.770$, $0.006$ and $0.045$.
+The vacuum and stress tensor then force $P^{-1}\U F<-0.040$.
+
+\newpage
+\parttitle{5. The spin-two information in the H cases}
+Take $(\alpha,K,A)=(4.62,27,570)$. The odd spectrum gives the following
+alternatives in the mixed channel.
+\[
+\begin{array}{c|l}
+ J & \text{permitted }q\\ \hline
+ 0 & q\ge0.170 \\
+ 1 & q\le-0.0435\ \text{or}\ q\ge0.170\\
+ 2 & q\le-0.0435\ \text{or}\ q\ge0.069
+\end{array}
+\]
+For example an odd spin-two primary has $v\ge0.134$, while a descendant
+of a low odd vector with no right excitation has $v\le0.0085$.
+Any right excitation adds at least one to $v$. For $J\ge3$ use
+$Aq^2-Kq\ge-K^2/(4A)$, and for $J\le-1$ use $q\ge-J-h$.
+In every row and for all other spins $R_{\rm mixed}>0.005$.
+
+\lead{The stronger diagonal estimate.}
+Apart from the vacuum and $T$, either $r\ge4$ or $s\ge0.15$.
+For $r<4$ and $s<0.15$ the even spin can only be zero or two.
+Spin zero would violate the scalar gap. At spin two the next primary
+would have $\D<2.30$, which is excluded. A scalar family has $s\ge0.205$.
+Odd-spin Virasoro primaries have vanishing three-point coefficients with
+an identical pair, so their descendants cannot contribute. Higher spin
+cannot descend to two without a right excitation. Only $T$ is left in
+the vacuum family at these weights.
+By $C_{j,T}<0.943$ and \eqref{first},
+\[
+ G_j\le\frac{1+C_{j,T}/2}{1-a/(2t)-tb/0.15}<2.28,
+ \qquad G_\p\le\frac{1}{1-td/0.41}<1.82 .
+\]
+The argument of Section 3 for $r\ge4$ gives $\sum tr C_{j,rs}<1.94$
+in this range. For $\p$, replacing $(t-1/2)^2$ in the denominator of
+the moment bound by $(2t-1/2)^2$ gives
+$\sum_{r\ge4}tr C_{\p,rs}<0.0113$.
+Use $1.612<\lambda\le1.620$ and $B_T>0.048$.
+The first two error bounds become
+\[
+ (1+1.620/(4t))\sqrt{1.94\cdot0.0113}<0.192,\qquad
+ (1.620+4t)\sqrt{tbG_jG_\p/0.15}<0.081 .
+\]
+
+\lead{Right derivatives.}
+Let $N_i=\sum s^i C_{\p,rs}$. By Cauchy--Schwarz, $N_2/N_1\ge th$.
+The coefficient of $N_2/N_1$ below is negative. Equation \eqref{third}
+gives
+\[
+ \frac{\sum s(2s-\gamma)^2C_{\p,rs}}{N_1}
+ =\gamma^2+8(1/16-3h/4-2h^2)
+ +4[t(3/4+3h)-\gamma]\frac{N_2}{N_1}<4.16.
+\]
+Thus the final error is bounded by $570\sqrt{8.32\,bhG_jG_\p}<1.496$.
+Together these imply
+\[
+ \boxed{0\le P^{-1}\U F
+ <-1.612-(1.612+2t)\,0.048+0.192+0.081+1.496<-0.050.}
+\]
+
+\newpage
+\parttitle{6. Checking the inputs to the sphere test}\label{shorts}
+\lead{Exact local spin-one currents.}
+A Hermitian holomorphic current generates an abelian subalgebra, since
+its simple pole with itself vanishes. Normalize the double pole to one.
+Subtracting the stress tensor $\tfrac12:jj:$ leaves commuting Virasoro modes
+$L_n$ at central charge $c'=c-1$ \cite[Sec.~9.5]{ginsparg}. Consider the vector
+\[
+ |\chi\rangle=(-108 L_{-6}-264 L_{-4}L_{-2}
+       +93 L_{-3}^2+64 L_{-2}^3)|0\rangle .
+\]
+The Virasoro commutator and $L_n|0\rangle=0$ for $n\ge-1$ give
+\[
+ \|\chi\|^2=c'(c'-1/2)(166632+3072c') .
+\]
+The squared norm is negative for $0<c'<1/2$. Hence unitarity forbids
+such a current in either charge sector or chirality. The code in
+\texttt{src/current.py} verifies the polynomial over the rationals.
+The argument allows long spin-one families of arbitrarily small positive twist.
+
+\lead{Reading the interval data.}
+The checked states in \texttt{verified.json}
+use $v_0=(1-c)/12$ and the shifted dimensions $u_i=v_0+\D_i$.
+For each dimension take $[u_i^{\min}-v_0^{\max},u_i^{\max}-v_0^{\min}]$
+and intersect it with the original count bin and any direct dimension bounds.
+In the scalar and spin-one sectors we include all ranks in the original
+bins and allow the whole spectrum above their upper cutoffs.
+For each spin-two charge we use the least lower bound among the listed
+levels and the residual spectrum. An exact short state at spin two would
+lower that bound to two. The modular replay checks the absence of such
+a state before promoting a long rank past that endpoint if no short count
+has been assigned.
+
+\lead{Reproducibility.}
+Read \texttt{../coverage/606027/sphere.csv} for the outward bounds
+and the assignment L or H. The table below rounds them further for display.
+Labels are the first characters of the case identifiers after their leading
+letter. Each row still refers to an entire set of possible spectra.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lllccl@{}}
+\toprule
+Case & Test & Interval for $d$ & $b$ at most & Odd $\D_2$ at least & Even $\D_2$ at least \\
+\midrule
+56a8d & L & $[0.05239,0.05559]$ & $1.69\cdot10^{-9}$ & & \\
+73276 & L & $[0.05553,0.05915]$ & $1.17\cdot10^{-8}$ & & \\
+c1092 & H & $[0.12499,0.12501]$ & $2.96\cdot10^{-13}$ & $2.4999$ & $2.4999$\\
+a8bb9 & H & $[0.12490,0.12742]$ & $2.04\cdot10^{-8}$ & $2.4963$ & $2.4484$\\
+b0988 & H & $[0.12499,0.13000]$ & $4.58\cdot10^{-8}$ & $2.4977$ & $2.4343$\\
+03194 & H & $[0.10417,0.12503]$ & $3.03\cdot10^{-6}$ & $2.2681$ & $2.4843$\\
+89fc3 & H & $[0.12244,0.12503]$ & $2.24\cdot10^{-8}$ & $2.4427$ & $2.4922$\\
+0bf26 & H & $[0.12488,0.12557]$ & $4.88\cdot10^{-7}$ & $2.4982$ & $2.3599$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns bound the dimensions of spin-two primaries. Test L
+uses neither. The two programs \texttt{src/sphere.py} and \texttt{src/high.py}
+verify both sets of estimates using exact fractions.
+
+\newpage
+\parttitle{7. Why the torus limit can survive}\label{circle}
+Write $E,O$ for the even and odd local traces and $T_{\rm tw},X$ for the
+even and odd traces in the spatially twisted sector. The orbifold torus
+trace is $E+T_{\rm tw}$. Equality to $E+O$ requires $O=T_{\rm tw}$.
+Here is an explicit construction in the closure of the character ansatz.
+
+Take a compact boson with $x=1/(2R^2)$ and the half-period shift.
+In units where momentum is $m$ and winding is $n/2$, the oscillator-stripped
+lattice has \cite[Appendix D]{circleRef}
+\[
+ \D=m^2x+\frac{n^2}{16x},\qquad J=\frac{mn}{2},\qquad m,n\in\mathbb Z .
+\]
+The parities $(m,n)$ modulo two label $E,O,T_{\rm tw},X$ in the order
+$(0,0),(1,0),(0,1),(1,1)$. Poisson summation gives the matrix
+$S_{mn,uv}=(-1)^{mv+nu}/2$ on parity classes, and the spin phase is
+$(-1)^{mn}$. Indeed, the lattice of even pairs has quadratic form
+$J=2(m/2)(n/2)$, its dual consists of all integer pairs, and the discriminant
+group has four elements. The oscillator factor cancels the Gaussian
+modular weight. Interchanging the two parities commutes with both matrices.
+This is the interchange of electric charge and twist under gauging.
+
+Average the sector traces with those of the gauged theory. This leaves
+$E,X$ unchanged and replaces each of $O,T_{\rm tw}$ by
+$(O+T_{\rm tw})/2$. The multiplicities are integral, since in those two
+sectors $(m,n)$ and $(-m,-n)$ are distinct with the same weights. This
+linear construction preserves modular covariance and a single vacuum.
+
+For the limit of the generic $c>1$ Virasoro characters we must still
+insert the correct vacuum and treat exact local currents separately.
+After stripping the common oscillator factor, the neutral lattice point
+is $1$, while the vacuum in the calculation is
+$(1-q)(1-\bar q)$, with $q=e^{2\pi i\tau}$ the torus nome and $\tau$ the modular parameter. Here $q$ is unrelated to the variable in Section~1. Use the identity
+\[
+ 1=(1-q)(1-\bar q)+q+\bar q-q\bar q .
+\]
+Treat $q,\bar q$ as the limits of long spin-one representations and
+remove one even scalar at dimension two. For $x=1/8$ the points $(\pm4,0)$
+provide it, and for $x=1/18$ the points $(\pm6,0)$ do so. All remaining
+nonvacuum lattice entries can be read as long characters on their closed
+domains. Both spectra have lightest odd scalar $d=x$, first even scalars
+at $4x$, and the required scalar gap.
+
+These are formal positive traces. Averaging spectra does not construct local
+OPEs. Neither the modular endpoint argument nor the sphere test on the
+$c>1$ cases excludes any genuine $c=1$ compact boson. At $c=1$ the
+Virasoro character decomposition and the status of exact currents change.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{osborn} H.~Osborn, \emph{Conformal Blocks for Arbitrary Spins in Two Dimensions}, \arx{1205.1941}.
+\bibitem{radial} M.~Hogervorst and S.~Rychkov, \emph{Radial Coordinates for Conformal Blocks}, \arx{1303.1111}.
+\bibitem{ginsparg} P.~Ginsparg, \emph{Applied Conformal Field Theory}, \arx{hep-th/9108028}.
+\bibitem{circleRef} L.~Su, \emph{$\mathbb Z_2$ gauging and self-dualities of the $XX$ model and its cousins}, \arx{2503.01831}.
+\end{thebibliography}
+\end{document}

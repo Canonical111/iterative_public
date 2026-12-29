@@ -1,0 +1,21 @@
+{
+  "paper_revision": "b4cf46ecd2bc4f7e0d2e245cd5d17e66cbb79e71",
+  "solver_commit": "c570bdb5f6ce4f259559a4bb3409de4cefc2ff7a",
+  "t1_state": "65a00826d5489f16721d4119acfbdcd77aab67b2bde13474dd9b76c317d0c9c2",
+  "t1_stage": 91,
+  "t2_t5_record": "56774166",
+  "t2_t5_index": "7bf051c5b68f56c70e7c5810a990bb598ed43f7c1c84d94feeaa5b3f42c50ae2",
+  "graded_states": {
+    "X": "7b402120c907ce89b0788d523f650cdd14723e490a67a90eb91e48dc40cad48d",
+    "Z": "f09cf2a897eee8a66d52b3364827270a5c0e59db3b78e328c9fbc79a368d8fca"
+  },
+  "timing_selection": "6cb51528e5a6940286708ae796e23a5e397f39100efa448763bd862d3746657f",
+  "pf5_source_sha256": "d0ce904884569c18b9b54163d81e62dc63ccdc0d8abd6a40b4808fb54dcc2961",
+  "additional": {
+    "systems": 9,
+    "spectra": 14,
+    "ordered_rows": 1280,
+    "record": "607722",
+    "sha256": "eeb39db31eeed5adeb18df8139b34bec1ce67cca05739f5545ecf88e57f64107"
+  }
+}

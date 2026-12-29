@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>T₁ · Bounds on bulk three-point coefficients</title>
+<style>
+:root{--ink:#133540;--sub:#425d65;--faint:#6c7c80;--paper:#f7f7f1;--line:#d6dfda;--dim:#eaf0ed;--teal:#006e5d;--red:#a03f28;--purple:#6c4c96;--gold:#b17925;--blue:#1d5886;--shadow:0 2px 6px #1b564510}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1272px;margin:auto;padding:18px 36px 35px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weight:400;letter-spacing:-.036em;margin:0}
+h1{font-size:clamp(32px,4vw,50px)}h2{font-size:28px}h3{font-size:21px;margin:8px 0}p{margin:6px 0}
+p,li{max-width:82ch}
+a{color:var(--teal)}button,select,input{border-radius:5px;border:1px solid #b3c7c0;background:#fff;color:var(--ink);font-weight:600;line-height:1.35;min-height:33px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:13px}
+input[type=checkbox]{vertical-align:middle;accent-color:var(--teal);width:16px;height:16px;min-height:0;margin:0 3px 0 0}
+input[type=search]{min-width:132px;width:168px;cursor:text}
+label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;font-size:13px;color:var(--sub)}
+button:hover,select:hover,.download:hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #7aa0bb;outline-offset:3px}
+button[aria-pressed=true],button.primary{color:white;background:var(--ink);border-color:var(--ink)}
+.row,header,.spread,.tools,nav,.legend,footer,.toggles,.key{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.spread,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:0 0 10px}
+.kicker,header,.eyebrow{font-size:11px;line-height:1.3;letter-spacing:.13em;font-weight:750;text-transform:uppercase;color:var(--teal)}
+header span:last-child{color:var(--sub);font-weight:560;letter-spacing:.07em}
+.intro{padding:20px 0 16px;gap:9px}
+.intro p{color:var(--sub);font-size:16px}
+.badge{font-size:11px;border:1px solid #aacbc2;border-radius:19px;padding:5px 12px;color:#005f50;font-weight:660;letter-spacing:.03em;background:#e4f2eb;white-space:nowrap}
+nav{gap:0;border-bottom:1px solid #b1c5bf}
+nav button{min-height:42px;background:none;border-radius:0;border:none;border-bottom:3px solid transparent;color:var(--sub);font-weight:600;font-size:14px;padding:8px 18px}
+nav button[aria-pressed=true]{background:transparent;color:var(--teal);border-color:var(--teal)}
+nav button:hover{background:#ecf1ec;border-color:#b1c5bf}
+nav button:first-child{padding-left:10px}
+.toggles{gap:0}.toggles button{border-radius:0;margin-left:-1px}.toggles button:first-child{border-radius:5px 0 0 5px;margin-left:0}.toggles button:last-child{border-radius:0 5px 5px 0}
+section[hidden], [hidden]{display:none!important}
+section{padding:18px 0 8px}
+.lede{color:var(--sub);font-size:14px;max-width:90ch}
+.card{background:white;border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);overflow:hidden;margin:12px 0}
+.inner{padding:18px 22px}
+.tools{padding:11px 0;gap:10px 18px}.card>.tools,.legend{padding:10px 17px;border-bottom:1px solid var(--line)}
+.key,.legend{gap:10px 22px;font-size:13px;color:var(--sub)}
+.key span,.legend span{display:inline-flex;align-items:center;gap:6px}
+.right{margin-left:auto}
+.tablebox,.xscroll{overflow-x:auto}.tablebox.bounded{max-height:570px;overflow:auto;overscroll-behavior:contain}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;font-size:14px;line-height:1.38}
+td,th{padding:9px 15px;border-bottom:1px solid var(--dim);white-space:nowrap}
+th{background:#eff3ef;font-size:12px;font-weight:650;color:var(--sub);position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child,td.left,th.left{text-align:left}
+tbody tr:hover{background:#f3f9f7}
+.tight td,.tight th{padding:8px 13px}
+.cubic{font:italic 20px/1.1 Georgia,serif;color:var(--ink);white-space:nowrap}
+.cubic sub{font-size:13px;font-style:normal;line-height:1;letter-spacing:.035em;vertical-align:-.2em}
+.track{min-width:155px;padding:0 12px}#lightTable td:has(.track){width:25%}.track svg{display:block;width:100%;height:22px;overflow:visible}
+.positive,.ok{color:var(--teal)}.open{color:var(--red)}.neutral{color:var(--sub)}
+.bold{font-weight:660}.sub,.tiny,footer{color:var(--sub);font-size:13px}.tiny{font-size:12px}
+.legend i{display:inline-block;flex:none}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.line{width:21px;border-radius:4px;height:6px;background:var(--teal)}.line.old{background:#b6c5cb}
+.tag{display:inline-block;font-size:12px;line-height:1.24;padding:4px 8px;background:#e2f2ed;color:#006249;border-radius:4px;font-weight:630;white-space:nowrap}
+.tag.uncertain{background:#f7ecde;color:#8f4b20}.tag.zero{background:#edf0f3;color:#51626c}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo>*{min-width:0}
+.callout{padding:14px 18px;background:#e9f2ed;border-radius:5px;border-left:3px solid var(--teal);margin:10px 0;font-size:14px}
+.side{border-left-color:#ac8a53;background:#f5edde}
+.keyline{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px}.keyline strong{font-size:23px;font-family:Georgia,serif;font-weight:400}
+#plot{display:block;width:100%;min-width:720px;height:auto}
+#plot text{font-family:inherit;font-size:12px;fill:var(--sub)}
+#plot .mark{cursor:pointer}#plot .mark .halo{opacity:0}#plot .mark:focus .halo,#plot .mark:hover .halo{opacity:.12}
+#plot .mark:focus{outline:none}
+#plot .grid{stroke:#e3e9e6;stroke-width:1}
+#plot .spine{stroke:#8eaca4;stroke-width:1}
+.readout,.notes{border-top:1px solid var(--line);padding:10px 18px;font-size:13px;background:#fbfcfa}
+#spinInfo{min-height:48px;display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap}
+code,.exact{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+summary{cursor:pointer;list-style-position:inside;font-weight:600;color:var(--ink);padding:11px 15px;font-size:14px}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .inner{font-size:14px;padding-top:13px}
+details .inner p{max-width:100%}
+ul,ol{margin:9px 0;padding-left:21px}li{margin:8px 0}
+#budget .bar{display:flex;gap:12px;align-items:center;padding:12px 0}
+#budget .bar b{font-size:13px;min-width:155px;text-align:left}
+#budget .bar span{font-size:13px;min-width:127px;text-align:right}
+.meter{background:#ecf1ed;height:13px;flex:1;position:relative;border-radius:3px;overflow:hidden}
+.meter i{position:absolute;height:100%;left:0;top:0;background:#b1d9d0}.meter i.min{background:var(--teal)}
+#budget .bar:last-child{font-weight:700}
+.kbd{padding:1px 5px;border:1px solid var(--line);border-radius:4px;font-family:monospace}
+.statbar{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.statbar div{border-top:1px solid #acc7bd;padding-top:8px}
+.statbar b{font:normal 30px Georgia,serif;color:var(--teal);margin-right:6px}
+.statbar span{color:var(--sub);font-size:13px}
+.math{font:normal 19px/1.5 Georgia,serif;margin:12px 0;overflow-wrap:anywhere}
+footer{margin:19px 0 0;border-top:1px solid #9fb4ac;padding-top:12px;font-size:12px}
+.empty{text-align:center!important;color:var(--sub);padding:25px;white-space:normal}
+@media(max-width:900px){main{padding:16px 20px}.duo{grid-template-columns:1fr}.intro{padding:15px 0 9px}nav button{padding:8px 12px}.track{min-width:100px}th,td{padding:8px 11px}.card>.tools,.legend{padding:9px 12px}.intro p{font-size:14px}h2{font-size:25px}}
+@media(max-width:600px){main{padding:12px}.statbar b{display:block}.statbar span{font-size:12px}header span:last-child{font-size:10px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:12px;padding:6px;min-height:38px}.right{margin-left:0}.inner{padding:14px}h1{font-size:32px}.intro{gap:5px}.intro p{font-size:14px}h2{font-size:23px}#budget .bar{display:grid;grid-template-columns:1fr 1fr;gap:6px}#budget .bar b,#budget .bar span{min-width:0}.meter{grid-column:1/3;grid-row:2}.legend{font-size:12px}.tools{gap:8px}.callout{font-size:13px}.tight th,.tight td{padding:7px 10px}}
+#core table{min-width:760px;border-spacing:4px;padding:6px 11px}
+#core th,#core td{padding:2px;border:0;text-align:center;background:white}
+#core td:first-child,#core th:first-child{text-align:left;width:86px;padding-left:5px}
+#core tr:hover{background:white}
+#core button{border:1px solid transparent;background:#d7eee5;min-width:98px;width:100%;color:#00533e;padding:7px 6px;font-weight:500;min-height:63px}
+#core button strong{display:block;font-size:14px;margin-bottom:2px}
+#core button.muted{color:#854622;background:#f9ecdb}
+#core button.active,#core button:hover{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+#neutralInfo{display:flex;gap:5px 22px;align-items:center;flex-wrap:wrap;min-height:46px}
+.swatch{display:inline-block;background:#d7eee5;border-radius:3px;width:17px;height:13px;border:1px solid #6fa187}
+.swatch.quiet{background:#f9ecdb;border-color:#cb9767}
+#division b{font-size:25px}
+#neutralLabels{font-weight:600}
+@media(max-width:650px){#division b{font-size:18px}#division span{display:block;font-size:11px}#core table{min-width:715px}}
+
+
+@media print{body{background:white}main{padding:0}nav,.tools,button,footer{display:none}.card{box-shadow:none}.tablebox.bounded{max-height:none}.xscroll,.tablebox{overflow:visible}section{break-inside:avoid}#plot{min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<header><span>T₁ &nbsp; / &nbsp; C117</span><span>Two-dimensional bulk CFT &nbsp;·&nbsp; Virasoro primaries</span></header>
+<div class="spread intro">
+<div><h1>Bulk three-point coefficients</h1>
+<p>What does crossing require if the proposed T₁ spectrum is correct?</p></div>
+<span class="badge">Conditional bounds &nbsp; · &nbsp; c ≈ 1.11752526217</span>
+</div>
+<nav id="tabs" aria-label="Report sections">
+<button aria-pressed="true" data-page="light">First four scalars</button>
+<button aria-pressed="false" data-page="spin">Spin and twist</button>
+<button aria-pressed="false" data-page="triples">All 286 triples</button>
+<button aria-pressed="false" data-page="neutral">Neutral scalars</button>
+<button aria-pressed="false" data-page="genus">Genus two</button>
+<button aria-pressed="false" data-page="method">Method and assumptions</button>
+</nav>
+<section id="light">
+<div class="spread"><h2>Eight couplings must be nonzero</h2>
+<div class="row">
+<label><input type="checkbox" id="compare" checked>Compare earlier bounds and fit</label>
+<label><input type="checkbox" id="precise">Full endpoints</label></div></div>
+<p class="lede">Choose C₁₁₂, C₁₁₃ and C₁₂₄ positive. Crossing fixes five further signs. The internal ℤ₂ forbids ten other triples. The last two can still vanish.</p>
+<div class="card">
+<div class="legend" id="lightLegend">
+<span><i class="line"></i>Current bounds</span><span><i class="line old"></i>Earlier duality analysis</span><span><i class="dot"></i>Archived fit</span>
+<span class="right">Each row has its own scale.</span>
+</div>
+<div class="tablebox" id="lightTable"></div>
+<div class="notes" id="lightNote"></div>
+</div>
+<div class="duo">
+<div class="callout"><strong>What sets the last sign?</strong><p id="lastSign"></p></div>
+<div class="callout side"><strong>What stays open?</strong><p>The proposed Ising duality would set C₂₂₃ and C₃₃₃ to zero. The small intervals above still allow both signs. We did not impose that duality on the three-point data.</p></div>
+</div>
+<details class="card" id="signedDetails"><summary>More signed couplings from four-point crossing</summary>
+<div class="inner"><p id="signedSummary"></p><p>The archive comparison uses exactly the same choices of field signs. A simultaneous flip of all ℤ₂-odd fields leaves every allowed coupling unchanged.</p></div>
+<div class="tablebox bounded" id="signedTable"></div>
+<div class="inner"><p id="relationSummary"></p><p>Each row below comes from testing a real cross-ratio. The code bounds omitted terms by Cauchy–Schwarz and keeps every sign assignment whose interval can contain zero. It then extracts the sign products common to all survivors.</p></div>
+<div class="tablebox bounded" id="relationTable"></div>
+</details>
+
+<details class="card" id="prodDetails"><summary>More signs from products of diagonal couplings</summary>
+<div class="inner"><p>Each entry in the first table gives the sign of C<sub>iik</sub> relative to C<sub>11k</sub>. It is invariant under flipping the sign of any primary. The displayed C<sub>iik</sub> intervals use C<sub>11k</sub> &gt; 0 for that column.</p></div>
+<div id="diagSigns" class="tablebox"></div>
+<div class="inner"><p>For U = C<sub>iik</sub>C<sub>jjk</sub>, a positive lower endpoint or a negative upper endpoint fixes a relative sign. Propagating through a third field uses scalar nondegeneracy.</p></div>
+<div class="tablebox bounded" id="moreSigns"></div></details>
+<details class="card"><summary>Scaling dimensions and ℤ₂ charges of the eleven relevant scalars</summary><div class="tablebox" id="lightFields"></div></details>
+</section>
+<section id="spin" hidden>
+<div class="spread"><h2>Which spinning primaries must couple?</h2><button id="spinSave">Save table as CSV</button></div>
+<p class="lede">Each value is the mean of |C|² over the +J and −J orientations. A sum adds these means over several primaries. All plotted exchanges have positive internal charge.</p>
+<div class="card">
+<div class="tools"><div class="toggles" id="spinMode">
+<button data-mode="1" aria-pressed="true">First rank</button>
+<button data-mode="2" aria-pressed="false">Second rank</button>
+<button data-mode="3" aria-pressed="false">Third rank</button>
+<button data-mode="sum" aria-pressed="false">Rank sums</button></div>
+<label class="right">External pair <select id="spinPair"><option value="all">All four</option><option value="11">ϕ₁ × ϕ₁</option><option value="22">ϕ₂ × ϕ₂</option><option value="33">ϕ₃ × ϕ₃</option><option value="23">ϕ₂ × ϕ₃</option></select></label></div>
+<div class="legend" id="spinLegend"></div>
+<div class="xscroll"><svg id="plot" viewBox="0 0 1060 416" role="group" aria-label="Mean squared OPE coefficient by absolute spin on a logarithmic scale"></svg></div>
+<div class="readout" id="spinInfo" aria-live="polite"></div>
+</div>
+<div class="callout" id="spinNote"></div>
+<details class="card"><summary>Which channel is larger for each spin?</summary><div class="inner"><p>The comparison is between W = mean |C<sub>23k</sub>|² and A = max(mean |C<sub>22k</sub>|², mean |C<sub>33k</sub>|²). When the intervals are separated, the ratio divides the larger lower endpoint by the smaller upper endpoint. A positive lower bound for one channel cannot force the other to vanish.</p></div><div class="tablebox" id="dominance"></div></details>
+<details class="card"><summary>Spin one in the mixed OPEs</summary><div class="inner"><p>Spin one is allowed for distinct external scalars. Each row uses the mean over the two spin orientations. The primary numbered 9 carries negative ℤ₂ charge. A second spin-one primary, number 13, carries positive charge.</p></div><div class="tablebox" id="oddSpinTable"></div></details>
+<div class="card"><div class="tablebox bounded" id="spinTable"></div></div>
+</section>
+<section id="triples" hidden>
+<div class="spread"><h2>All triples of the eleven relevant scalars</h2><button id="save">Save selection as CSV</button></div>
+<p class="lede">The indices count primaries in order of dimension. Index 9 is a spin-one pair, so the scalar list ends at 12. Compare the initial bounds from four external scalars and genus two with the result after including heavier fields.</p>
+<div class="statbar" id="totals"></div>
+<details class="card"><summary>How much did each stage add?</summary><div class="tablebox" id="stepTable"></div><div class="notes">The precision columns count squared coefficients with a positive lower bound and total width at most 1% or 10% of that lower bound. The 140 charge zeros are separate.</div></details>
+<div class="card">
+<div class="tools">
+<label>Contains <select id="field"><option value="all">Any scalar</option></select></label>
+<label>Show <select id="status"><option value="nonzero">Forced nonzero</option><option value="added">New positive lower bounds</option><option value="upper">Upper bound only</option><option value="charge">ℤ₂ zeros</option><option value="change">Narrowed after extension</option><option value="all">All triples</option></select></label>
+<label>Quantity <select id="type"><option value="square">|C|²</option><option value="absolute">|C|</option></select></label>
+<label><input type="search" id="query" placeholder="Indices e.g. 2 2 10" aria-label="Search by indices"></label>
+<label><input type="checkbox" id="showRef" checked>Archive</label>
+<span class="right sub" id="shown"></span>
+</div>
+<div class="tablebox bounded" id="tripleTable"></div>
+<div class="notes">A zero lower endpoint leaves the possibility of zero open. An upper bound alone does not show that an operator couples. Interval endpoints in the table are rounded outwards. CSV downloads retain the stored precision.</div>
+</div>
+<div class="duo">
+<div class="callout"><strong>Reading the stages</strong><p>The initial column uses the first four scalar crossing systems, followed by the genus-two constraint. The final column adds sphere tests involving the other relevant scalars, reuses the same genus-two inequalities and checks four-point functions with three or four distinct fields.</p></div>
+<div class="callout side"><strong>Reading the comparison</strong><p id="comparedAll"></p></div>
+</div>
+</section>
+<section id="neutral" hidden>
+<div class="spread"><h2>A possible selection rule among six neutral scalars</h2><button id="saveNeutral">Save all 56 rows</button></div>
+<p class="lede">All six have internal ℤ₂ charge +1. The question here is whether a <em>second</em> sign for each field can explain a pattern of large and tiny couplings. These signs were never used to bound the OPEs.</p>
+<div class="statbar" id="division"></div>
+<div class="card">
+<div class="legend"><span><i class="swatch"></i>Required</span><span><i class="swatch quiet"></i>Consistent with zero</span><span class="right">Select a square for its interval and the fit.</span></div>
+<div class="tablebox" id="core"></div>
+<div class="readout" id="neutralInfo" aria-live="polite"></div>
+<div class="notes">Each cell shows one bound on |C|². The row supplies two indices and the column supplies the third. C₂₂₃ and C₂₃₃ each appear twice by permutation, giving 16 distinct coefficients.</div>
+</div>
+<div class="duo">
+<div class="callout"><strong>Only one nontrivial assignment survives</strong>
+<p id="neutralLabels"></p><p>Suppose that a triple can be nonzero only when its three signs multiply to +1. Testing all 64 assignments against just the required entries above leaves the all-positive choice and the assignment shown here.</p></div>
+<div class="callout side"><strong>How far does that prediction go?</strong><p id="outsideCore"></p><p>A small upper bound still allows a small nonzero value. This test cannot establish exact zeros or a duality defect.</p></div>
+</div>
+<div class="card">
+<div class="tools"><h3>Check the other couplings</h3>
+<label class="right">Group <select id="neutralSet"><option value="more">Other 40</option><option value="core">Initial 16</option><option value="all">All 56</option></select></label>
+<label>Sign product <select id="neutralProd"><option value="all">Both</option><option value="1">+1</option><option value="-1">−1</option></select></label>
+<label><input type="checkbox" id="neutralArchive">Show proposed duality labels</label></div>
+<div class="tablebox bounded" id="neutralTable"></div><div class="notes" id="neutralComparison"></div>
+</div>
+</section>
+
+<section id="genus" hidden>
+<h2>How much does genus two add?</h2>
+<p class="lede">On the three-sheeted Rényi surface the permutation is geometric. It requires no extra internal symmetry. The crossing equation weights each ordered triple by its squared three-point coefficient.</p>
+<div class="duo">
+<div class="card inner">
+<div class="eyebrow">First derivative at z = ½</div>
+<h3>Accounting for the positive terms</h3>
+<p class="sub">Only the primary terms 000, 011, 022 and 112 carry a negative sign, including permutations. Their total magnitude sets the scale below. Dark and light green show the lower and upper fractions accounted for.</p>
+<div class="row"><label>Sphere inputs <select id="budgetStage"><option value="B">Eleven fields</option><option value="A">Four fields</option></select></label><button id="downloadBudget" class="right">Save table</button></div>
+<div id="budget"></div>
+<p class="tiny" id="budgetNote"></p>
+</div>
+<div class="card inner">
+<div class="eyebrow">Higher derivatives</div>
+<h3>Upper bound on |C₁₁₃|²</h3>
+<p class="sub">We leave out the bound on C₁₁₃ itself and use bounds on the other couplings. These can share sphere inputs.</p>
+<div id="surfaceTable" class="tablebox" style="margin-top:14px"></div>
+<p class="sub" id="verdict" style="margin-top:11px"></p>
+<p class="sub" id="cheap" style="margin-top:15px;border-top:1px solid var(--line);padding-top:12px"></p>
+</div>
+</div>
+<div class="callout" id="genTake"></div>
+<details class="card"><summary>Why can the remaining terms be bounded without a cutoff?</summary>
+<div class="inner">
+<p>Write D = Δᵢ + Δⱼ + Δₖ and let N be the total descendant level. After removing one common positive factor, the first derivative assigns a primary of dimension sum D the weight</p>
+<div class="math">(D − D<sub>∗</sub>) (16 e<sup>−π</sup> / 27)<sup>D</sup> |C<sub>ijk</sub>|², &nbsp; D<sub>∗</sub> = (9π + 5)c / (36π).</div>
+<p>D<sub>∗</sub> ≈ 0.328787. The coefficients in the pillow expansion are nonnegative, so every term with N ≥ 1 has positive derivative weight. We keep both chiral series through level two, and through level six for the vacuum, including products of retained terms.</p>
+<p>Higher derivative combinations can change sign. The verifier handles every allowed triple below D = 2.59 explicitly and tests polynomial positivity for all D + N ≥ 2.59 by mapping the half-line to a compact interval. The sum continues to include the compact vacuum.</p>
+</div></details>
+</section>
+<section id="method" hidden>
+<h2>What the bounds assume</h2>
+<div class="card inner">
+<h3>A conditional spectrum</h3>
+<p>Assume a compact, unitary bosonic CFT with a unique vacuum, equal left and right central charges, integer spin and a nonanomalous internal ℤ₂. Both orientations of each nonzero spin have the same multiplicity and charge. Gauging preserves the torus spectrum.</p>
+<p>The input is the round-70 torus reconstruction, conditioned on the two light scalar windows. It has 243 nonvacuum primary orbits below Δ = 12. The code uses all 353 listed nonvacuum orbits and the exclusion thresholds by spin and charge. A nonzero spin pair counts as one orbit.</p>
+<p class="exact" id="central"></p>
+<p>The sphere analysis uses no archive OPE values and no selection rule from the proposed duality defect. Spatial reflection is unnecessary for the orientation averages. The earlier duality analysis used a different 245-band input and additional assumptions. We compare the two analyses without intersecting their intervals.</p>
+</div>
+<div class="duo">
+<div class="card inner">
+<h3>Where the inequalities come from</h3>
+<ol><li>Map ordinary bulk four-point functions to the pillow. For two distinct external scalars a and b, the identical channels give the diagonals of a positive semidefinite matrix. The off-diagonal entry is a signed product. The ab channel gives a nonnegative square.</li>
+<li>Use derivatives at τ = i and τ = ½ + i√3/2, plus several real temperatures. Linear and conic optimizers propose the functionals.</li>
+<li>Rebuild every block with interval arithmetic. Bound the full omitted spectrum, including descendants of known primaries. A rational check tests the signs of the resulting matrices and scalar coefficients.</li>
+<li>Intersect bounds related by permutation. For an isolated scalar, a matrix of products has rank one. An additional ⟨3211⟩ inequality fixes the last leading sign.</li>
+<li>Apply genus-two modular crossing to all eleven relevant scalars and feed the resulting bounds back into the sphere analysis. Test additional sign products using crossing for three and four distinct fields, with no duality selection rule.</li></ol>
+</div>
+<div class="card inner">
+<h3>Verification record</h3>
+<div id="audit" class="tablebox"></div>
+<p class="sub" id="methodNote"></p>
+<h3>Limitations</h3>
+<p>The intervals are necessary conditions. They do not demonstrate that T₁ exists or that a complete spectrum with all these couplings solves crossing. Finite-spin measurements alone cannot identify an asymptotic Regge family.</p>
+<p>All displayed OPE coefficients use unit two-point functions. A sum over an entire spin pair is twice the mean quoted here. The archived convention agrees with this mean when the two orientations have equal magnitude.</p>
+</div>
+</div>
+</section>
+<footer><span>Offline data explorer &nbsp;·&nbsp; T₁ bulk OPE bounds</span><span>Sources &nbsp; <a href="https://arxiv.org/abs/2612.41365">Mazáč and Zheng</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2106.08999">Pillow crossing</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/1705.05865">Genus-two crossing</a></span></footer>
+</main>
+<script>
+"use strict";
+const data=@@TABLES@@;
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).innerHTML=s};
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function table(headers,items,tight=true){
+ return `<table class="${tight?'tight':''}"><thead><tr>${headers.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${items.length?items.map(c=>'<tr>'+c.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''):`<tr><td class="empty" colspan="${headers.length}">No entries for this selection.</td></tr>`}</tbody></table>`;
+}
+function csv(saveAs,rows){
+ if(!rows.length)return;
+ const quote=t=>'"'+String(t??'').replaceAll('"','""')+'"';
+ const unit=Object.keys(rows[0]);
+ const text=[unit,...rows.map(t=>unit.map(k=>t[k]))].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
+ const el=document.createElement('a');el.download=saveAs;el.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8;'}));document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),1500);
+}
+function idx(k){return String(k).split('').map(x=>'₀₁₂₃₄₅₆₇₈₉'[Number(x)]).join('')}
+function cube(ks){const sep=ks.some(x=>Number(x)>9)?',&thinsp;':'';return `<span class="cubic">C<sub>${ks.join(sep)}</sub></span>`}
+const eq=(x,y)=>'ϕ'+idx(x)+' × ϕ'+idx(y);
+const sci=s=>s.replace(/e(-?)(\d+)/i,(m,sign,p)=>' × 10<sup>'+(sign?'−':'')+Number(p)+'</sup>').replace(/^-/,'−');
+// Decimal string arithmetic preserves outward rounding in the display.
+function directed(t,up,digits=6){
+ if(t==null||t==='')return '—';
+ let [a,ex='0']=String(t).toLowerCase().split('e');
+ let minus=a.startsWith('-');a=a.replace(/^[+-]/,'');
+ let [w,f='']=a.split('.');let raw=w+f;
+ let first=raw.search(/[1-9]/);if(first<0)return '0';
+ let exponent=w.length-1-first+Number(ex);
+ let tail=raw.slice(first);let kept=tail.slice(0,digits);
+ if((up!==minus)&&/[1-9]/.test(tail.slice(digits))){
+   kept=(BigInt(kept)+1n).toString();
+   if(kept.length>digits){exponent++;kept=kept.slice(0,digits)}
+ }
+ kept=kept.replace(/0+$/,'')||'0';
+ let value;
+ if(exponent<=-4||exponent>=5)value=kept[0]+(kept.length>1?'.'+kept.slice(1):'')+'e'+exponent;
+ else if(exponent<0)value='0.'+'0'.repeat(-1-exponent)+kept;
+ else if(kept.length<=exponent+1)value=kept.padEnd(exponent+1,'0');
+ else value=kept.slice(0,exponent+1)+'.'+kept.slice(exponent+1);
+ return sci((minus?'-':'')+value);
+}
+function estimate(v,d=6){if(!Number(v))return '0';return sci(Number(v).toPrecision(d).replace('e+','e'))}
+function interval(lo,hi,d=6,exact=false){
+ let a=exact?sci(lo):directed(lo,false,d),b=exact?sci(hi):directed(hi,true,d);
+ return `<span title="${lo} to ${hi}">${Number(lo)===0&&Number(hi)===0?'0':'['+a+', '+b+']'}</span>`;
+}
+const tag=(text,kind='')=>`<span class="tag ${kind}">${text}</span>`;
+const icon=(color,hollow=false)=>`<i style="display:inline-block;vertical-align:middle;width:10px;height:10px;border-radius:50%;border:2px solid ${color};background:${hollow?'transparent':color}"></i>`;
+const idPair=t=>t.i+t.j;
+function switchPage(page){
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==page);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(page===b.dataset.page)));
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+function track(d){
+ let l=+d.lower,h=+d.upper,ol=+d.earlier_low,oh=+d.earlier_high,value=+d.fit;
+ const x0=Math.min(l,ol,value),x1=Math.max(h,oh,value);
+ const x=t=>6+188*(t-x0)/(x1-x0||1);
+ const bar=(a,b,col,wid)=>`<line x1="${x(a)}" y1="11" x2="${x(b)}" y2="11" stroke="${col}" stroke-width="${wid}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+ return `<div class="track"><svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-label="Earlier interval ${ol} to ${oh} and current interval ${l} to ${h}"><title>Earlier [${d.earlier_low}, ${d.earlier_high}] · Fit ${d.fit}</title>${bar(ol,oh,'#b6c5cb',5)}${bar(l,h,'#006e5d',8)}<path d="M${x(value)},3 v16" stroke="#fff" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M${x(value)},3 v16" stroke="#b17925" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>`;
+}
+function light(){
+ let show=$('compare').checked,full=$('precise').checked;
+ let entries=data.L.filter(t=>t.sign!=='0');
+ const items=entries.map(d=>{
+    const extra=show?[track(d),estimate(d.fit,7),d.width_ratio?Number(d.width_ratio).toLocaleString('en-US',{maximumSignificantDigits:3})+'×':'—']:[];
+    const label=d.sign==='?'?tag('Unresolved','uncertain'):['112','113','124'].includes(d.triple)?tag('Convention','zero'):tag('Fixed');
+    return [cube([...d.triple]),interval(d.lower,d.upper,7,full),...extra,label];
+ });
+ $('lightLegend').hidden=!show;
+ put('lightTable',table(['Coupling','Signed interval',...(show?['Relative position','Archived fit','Width ratio']:[]),'Sign'],items,false));
+ put('lightNote',show?'Width ratio is the earlier interval width divided by the current width. The earlier calculation used a different spectrum and assumed a duality selection rule. It set C₂₂₃ and C₃₃₃ to zero.':'Intervals are necessary under the supplied spectrum. The three listed sign conventions can be chosen independently.');
+ let d=data.H[0];
+ put('lastSign',`At y = ${d.y}, crossing for ⟨3211⟩ gives C₁₂₄ C₁₃₄ ≥ ${directed(d.lower,false,5)}. This fixes the relative sign. The estimate bounds the omitted terms by Cauchy–Schwarz and allows C₂₂₃ to be nonzero.`);
+}
+$('compare').onchange=light;$('precise').onchange=light;
+function basics(){
+ $('central').textContent=data.F[0].lo+' ≤ c ≤ '+data.F[0].hi;
+ const ext=data.F.filter(v=>+v.line&&v.j==='0'&&+v.lo<2);
+ for(const f of ext)$('field').add(new Option('ϕ'+idx(f.line)+'  ·  '+Number(f.lo).toFixed(5),f.line));
+ put('lightFields',table(['Scalar','Dimension Δ','ℤ₂ charge'],ext.map(t=>['ϕ'+idx(t.line),interval(t.lo,t.hi,11),t.g==='1'?'+1':'−1'])));
+ put('diagSigns',table(['Reference','Coupling','Relative sign','Signed interval'],data.D.map(t=>[cube([1,1,t.k]),cube([t.i,t.i,t.k]),t.sign==='+'?'same':'opposite',interval(t.lo,t.hi,7)])));
+ put('moreSigns',table(['Channel i, j','Exchange k','Product U','Origin'],data.P.filter(t=>t.sign!=='?').map(t=>[t.i+', '+t.j,t.k,interval(t.lo,t.hi,6),({original:'First stage',extended:'Extra pairs','rank one':'Scalar identity'})[t.origin]])));
+ const fit=data.R.filter(t=>t.role!=='charge');
+ const outside=fit.filter(t=>t.inside!=='True').length;
+ put('comparedAll',`${fit.length-outside} of ${fit.length} symmetry-allowed fit values lie in the corresponding final intervals. The archived estimates were consulted after the inequalities were constructed. The 140 automatic zeros are omitted from this count. Agreement with a wide interval has limited diagnostic value.`);
+}
+let spinMode='1',spinRows=[];
+const palettes={'11':'#006e5d','22':'#bd502d','33':'#65438a','23':'#196398'};
+const series=['11','22','33','23'];
+function spectrumDisplay(a,b){
+ if(Number(a).toFixed(7)===Number(b).toFixed(7))return '≈ '+Number(a).toFixed(7);
+ return interval(a,b,8);
+}
+function spin(){
+ const sel=$('spinPair').value;
+ const using=sel==='all'?series:[sel],combined=spinMode==='sum';
+ const source=combined?data.G.map(x=>({...x,spin:x.J,k:x.members})):data.S.filter(v=>v.rank===spinMode);
+ const current=spinRows=source.filter(t=>using.includes(idPair(t))).sort((a,b)=>+a.spin-Number(b.spin)||series.indexOf(idPair(a))-series.indexOf(idPair(b)));
+ const spins=[...new Set(current.map(r=>r.spin))];
+ const width=1060,H=416,x0=88,x1=1024,y0=36,y1=365;
+ const minimum=Math.min(-19,...current.map(r=>Math.floor(Math.log10(+r.lo||+r.hi))-1));
+ const limit=Math.max(spinMode==='1'?-1:spinMode==='3'?-15:-10,...current.map(r=>Math.ceil(Math.log10(+r.hi))));
+ const x=(s,p)=>x0+(x1-x0)*(spins.indexOf(s)+.5)/spins.length+(using.indexOf(p)-(using.length-1)/2)*19;
+ const y=v=>y0+(limit-Math.log10(v))*(y1-y0)/(limit-minimum);
+ const line=(a,b,c,d,cls)=>`<line class="${cls}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+ let graph=`<text x="18" y="18">${combined?'Sum of mean |C|²':'Mean |C|²'} · logarithmic scale</text>`;
+ for(let t=limit;t>=minimum;t-=limit-minimum>12?2:1){
+   let v=y(10**t);
+   graph+=line(x0,v,x1,v,'grid')+`<text text-anchor="end" x="${x0-13}" y="${v+5}">10<tspan dy="-5" font-size="10">${String(t).replace('-','−')}</tspan></text>`;
+ }
+ spins.forEach((v,i)=>{
+   let a=x0+(x1-x0)*i/spins.length;
+   graph+=line(a,y0,a,y1,'grid')+`<text x="${a+(x1-x0)/spins.length/2}" y="386" text-anchor="middle">${v}</text>`;
+ });
+ graph+=line(x0,y1,x1,y1,'spine')+`<text text-anchor="middle" x="556" y="409">Absolute spin J</text>`;
+ current.forEach((r,index)=>{
+   const k=idPair(r),h=+r.hi,l=+r.lo,col=palettes[k],cx=x(r.spin,k),top=y(h),low=l?y(l):top;
+   const desc=eq(...k)+' · J = '+r.spin+' · '+r.lo+' to '+r.hi;
+   let mark=`<g class="mark" data-index="${index}" stroke="${col}" fill="${col}" transform="translate(${cx},${top})" tabindex="0" aria-label="${desc}"><title>${desc}</title><rect x="-9" y="-9" width="18" height="${Math.max(low-top+18,24)}" fill="transparent" stroke="none"/><circle class="halo" cy="${(low-top)/2}" r="12" stroke="none"/>`;
+   if(l){
+     let len=low-top;
+     mark+=`<path d="M0,0 v${len} M-5,0 h10 M-5,${len} h10" stroke-width="2"/><circle cx="0" cy="${len/2}" r="3.8"/>`;
+   }else mark+='<path d="M-5,0 H5 M0,0 V10 M-4,6 L0,10 L4,6" stroke-width="2" fill="none" stroke-linejoin="round"/>';
+   graph+=mark+'</g>';
+ });
+ put('plot',graph);
+ put('spinLegend',using.map(k=>`<span>${icon(palettes[k])} ${eq(...k)}</span>`).join('')+'<span class="right">● Interval above zero</span><span>↓ Upper limit</span>');
+ function select(r){
+    const name=eq(r.i,r.j);
+    const what=combined?'Ranks '+(r.J==='14'?'1–3':'1–2'):'Δ '+spectrumDisplay(r.d_lo,r.d_hi)+' &nbsp; τ '+spectrumDisplay(r.twist_lo,r.twist_hi);
+    put('spinInfo',`<strong style="color:${palettes[idPair(r)]}">${name}</strong><span>J = ${r.spin}</span><span>${what}</span><strong>${interval(r.lo,r.hi,7)}</strong><span>${r.source==='sum only'?'From a sum bound':''}</span>`);
+ }
+ $('plot').querySelectorAll('.mark').forEach(t=>['focus','click','mouseenter'].forEach(e=>t.addEventListener(e,()=>select(current[+t.dataset.index]))));
+ select(current.find(t=>t.spin==='10'&&idPair(t)==='23')||current[0]);
+ put('spinNote',combined?'At J = 10 and 12 we sum the first two charge-even ranks. At J = 14 we sum the first three. A positive sum forces at least one coupling to be nonzero and need not select the same rank for different external pairs.':spinMode==='1'?'The first spin-6, 8 and 10 exchanges must couple to ϕ₂ × ϕ₃. At spin 10 the second exchange must couple to both ϕ₂ × ϕ₂ and ϕ₃ × ϕ₃. The first spin-14 exchange must couple to ϕ₃ × ϕ₃. At spin 16 the two dimension intervals overlap. Their upper bounds apply to ranked entries and allow degeneracy.':'Only selected higher ranks were tested. “From sum” means the entry inherits an upper limit from a sum of nonnegative squares.');
+ const hs=['J',combined?'Ranks':'Rank','Pair',...(combined?[]:['Dimension Δ','Twist Δ − J']),'Mean |C|²'+(combined?' summed':''),'Evidence'];
+ put('spinTable',table(hs,current.map(t=>[t.spin,combined?(t.spin==='14'?'1–3':'1–2'):t.rank,icon(palettes[idPair(t)])+' '+eq(t.i,t.j),...(combined?[]:[spectrumDisplay(t.d_lo,t.d_hi),spectrumDisplay(t.twist_lo,t.twist_hi)]),interval(t.lo,t.hi,6),Number(t.lo)>0?tag('Required'):tag(t.source==='sum only'?'From sum':'Upper limit','uncertain')])));
+}
+$('spinPair').onchange=spin;
+$('spinSave').onclick=()=>csv('T1_spin_'+spinMode+'.csv',spinRows);
+document.querySelectorAll('#spinMode button').forEach(b=>b.addEventListener('click',()=>{
+ spinMode=b.dataset.mode;document.querySelectorAll('#spinMode button').forEach(x=>x.setAttribute('aria-pressed',String(b===x)));spin();
+}));
+let filtered=[];
+function triples(){
+ const which=$('field').value,status=$('status').value,abs=$('type').value==='absolute',show=$('showRef').checked;
+ let tokens=$('query').value.trim().replace(/[ϕCc]/g,'').split(/\D+/).filter(t=>t.length);
+ if(tokens.length===1&&tokens[0].length===3)tokens=tokens[0].split('');
+ const list=filtered=data.R.filter(r=>{
+   const k=[r.i,r.j,r.k];
+   if(which!=='all'&&!k.includes(which))return false;
+   for(const t of tokens){const z=k.indexOf(t);if(z<0)return false;k.splice(z,1)}
+   return ({all:true,charge:r.role==='charge',nonzero:+r.lo>0,upper:+r.lo===0&&+r.hi>0,added:+r.lo>0&&+r.before_lo===0,change:r.role!=='charge'&&(+r.lo>+r.before_lo||+r.hi<+r.before_hi)})[status];
+ });
+ const q=abs?'|C|':'|C|²';
+ const header=['Triple','Initial |C|²','Final '+q,...(show?['Archived '+q]:[]),'Conclusion'];
+ put('tripleTable',table(header,list.map(d=>{
+   const state=+d.hi===0?tag('ℤ₂ zero','zero'):+d.lo>0?tag(+d.before_lo===0?'New lower bound':'Nonzero'):tag('Upper only','uncertain');
+   let value=abs?Math.abs(Number(d.fit)):Number(d.fit_sq);
+   return [cube([d.i,d.j,d.k]),interval(d.before_lo,d.before_hi,5),`<b>${interval(abs?d.abs_lo:d.lo,abs?d.abs_hi:d.hi,6)}</b>`,...(show?[estimate(value,6)+(d.inside==='True'?'':' '+tag('Outside','uncertain'))]:[]),state];
+ })));
+ $('shown').textContent=list.length+' of '+data.R.length;
+ $('save').disabled=list.length===0;
+}
+function totals(){
+ let n=data.R.filter(t=>+t.lo>0).length,m=data.R.filter(t=>+t.hi===0).length;
+ const row=(n,d)=>`<div><b>${n}</b> <span>${d}</span></div>`;
+ const names={initial:'Four fields and genus two',extended:'Add the other seven fields',feedback:'Reuse genus two',real_axis:'Add real-axis tests'};
+ put('stepTable',table(['Stage','Forced','Only upper','At most 1%','At most 10%'],data.E.map(t=>[names[t.step],t.forced,t.unresolved,t.forced_1pc,t.forced_10pc])));
+ put('totals',row(n,'forced nonzero')+row(data.R.length-n-m,'upper bound only')+row(m,'forbidden by charge'));
+}
+['field','status','showRef','type'].forEach(id=>$(id).onchange=triples);$('query').oninput=triples;
+$('save').onclick=()=>csv('T1_scalar_couplings.csv',filtered);
+function genus(){
+ const captions=['113 alone','First four scalars','Bounded primaries','Add level one','Through level two','All retained terms'];
+ const pc=(num,b)=>{
+   const [v,f='']=String(num).split('.');
+   const tail=(f+'0000').slice(0,4);
+   let u=Number(v)*10000+Number(tail)+(b&&/[1-9]/.test(f.slice(4))?1:0);
+   return (u/100).toFixed(2);
+ };
+ const tlist=data[$('budgetStage').value];
+ $('downloadBudget').onclick=()=>csv('T1_genus_two_'+(tlist===data.A?'four':'eleven')+'_fields.csv',tlist);
+ $('budgetStage').onchange=genus;
+ put('budget',tlist.map((t,i)=>`<div class="bar"><b>${captions[i]}</b><div class="meter"><i style="width:${100*t.share_hi}%"></i><i class="min" style="width:${100*t.share_lo}%"></i></div><span>${pc(t.share_lo,false)}–${pc(t.share_hi,true)}%</span></div>`).join(''));
+ const last=data.A.at(-1),fb=data.B.at(-1);
+ put('budgetNote',`The guaranteed share rises from <b>${pc(last.share_lo,false)}%</b> with four fields to <b>${pc(fb.share_lo,false)}%</b> with eleven. The bar ends at 100%. A raw upper endpoint above 100% reflects the use of separate intervals.`);
+ put('surfaceTable',table(['Max order','Four fields','Eleven fields'],data.T.map((r,j)=>[r.order,directed(r.upper113,true,6),directed(data.V[j].upper113,true,6)])));
+ const n=data.L.find(t=>t.triple==='113');
+ put('verdict',`Ordinary sphere crossing gives |C₁₁₃|² ≤ <b>${directed(n.sq_hi,true,6)}</b>. The higher derivatives tighten the genus-two estimate, but the sphere bound remains stronger.`);
+ put('cheap',`<b>With only the negative terms.</b> Keeping the vacuum, 011, 022 and the upper bound on |C₁₁₂|², the first derivative gives |C₁₁₃|² ≤ ${directed(tlist[0].upper113sq,true,5)}. Subtracting the other known positive contributions and including descendants lowers it to ${directed(tlist.at(-1).upper113sq,true,5)}. This comparison uses the selected sphere inputs.`);
+ const extra=data.R.filter(t=>t.role==='additional');
+ put('genTake',`<strong>Where the genus-two constraint helps.</strong> It supplies upper bounds for ${extra.length} further charge-allowed triples before the heavier fields are used in sphere crossing. Of those, ${extra.filter(t=>+t.lo>0).length} later acquire positive lower bounds. Reapplying the genus-two tests after all eleven fields tightens ${data.R.filter(t=>t.surface_gain==='1').length} of the 146 charge-allowed intervals.`);
+}
+function audit(){
+ put('audit',table(['Step','Checks','Precision'],data.Q.map(t=>[t.stage,Number(t.count).toLocaleString('en-US'),t.bits+' bits'])));
+ put('methodNote','The first sphere stage uses all six pairs among the first four scalars. Each counted sphere check is one bound endpoint. The genus-two counts include repeated tests at different derivative orders. The upstream torus inequalities are outside this replay. The additional real-axis sign and magnitude tests are separate from these counts.');
+}
+function signed(){
+ const C=t=>cube(t.split(' '));
+ const R=t=>t.split(' * ').map(C).join(' · ');
+ const convention=data.Y.filter(t=>t.how==='convention').length;
+ const matched=data.Z.filter(t=>t.inside==='True').length;
+ put('signedSummary',`We obtain signed intervals for <b>${data.Y.length} of the 146 charge-allowed triples</b>. Of these, ${convention} fix the sign conventions of the fields. The others follow from diagonal products or crossing involving three or four different scalar fields.`);
+ put('signedTable',table(['Coupling','Signed interval','Input or inference','Adjusted fit'],data.Y.map(t=>[
+ C(t.triple),interval(t.lo,t.hi,7),({convention:'Sign choice',products:'Product',leading:'Leading four','four-point':'Four-point crossing'})[t.how],estimate(t.fit,7)+(t.inside==='True'?'':tag('Outside','uncertain'))])));
+ put('relationSummary',`There are ${data.Z.length} independent binary equations including the conventions. ${data.K.length} follow from additional four-point tests. The archived signs agree with ${matched} out of ${data.Z.length} equations after aligning the field conventions.`);
+ put('relationTable',table(['External fields','y','Sign product','Sign','Surviving assignments','Exclusion margin'],data.K.map(t=>[
+ '⟨'+t.fields+'⟩',t.y,R(t.relation),t.sign==='+'?'+':'−',t.legal+' / '+(2**Number(t.independent)),directed(t.min_slack,false,4)])));
+ put('dominance',table(['J','Rank','Twist','Larger channel','Lower bound on ratio'],data.O.map(t=>[t.J,t.rank,spectrumDisplay(t.twist_lo,t.twist_hi),t.larger==='mixed'?'Mixed W':t.larger==='identical'?'Identical A':'Unresolved',t.ratio_min?directed(t.ratio_min,false,5)+'×':'—'])));
+ const spin=data.W.filter(t=>Number(t.J)===1);
+ put('oddSpinTable',table(['External pair','Exchange','Charge','Δ','Mean |C|²','Conclusion'],spin.map(t=>[
+ eq(t.i,t.j),'ϕ'+idx(t.k),+t.g===1?'+1':'−1',spectrumDisplay(t.d_lo,t.d_hi),interval(t.lo,t.hi,7),Number(t.lo)>0?tag('Nonzero'):tag('Upper only','uncertain')])));
+}
+function neutralList(){
+ const list=data.N.filter(t=>($('neutralSet').value==='all'||Boolean(+t.probe)===($('neutralSet').value==='core'))&&($('neutralProd').value==='all'||$('neutralProd').value===t.product));
+ const sh=$('neutralArchive').checked;
+ put('neutralTable',table(['Triple','Sign product','Interval for |C|²','Crossing result',...(sh?['Duality selection']:[])],list.map(t=>[
+   cube(t.triple.split(' ')),+t.product>0?'+1':'−1',interval(t.sq_lo,t.sq_hi,6),+t.required?tag('Nonzero'):tag('Can vanish','uncertain'),
+   ...(sh?[t.selection==='N'?'Would vanish':'Allowed']:[])
+ ])));
+ const n=list.filter(t=>t.agrees==='True').length;
+ put('neutralComparison',sh?`The inferred labels agree with ${n} of the ${list.length} displayed classifications from the archive. Agreement compares a proposed selection rule with another classification. It does not supply extra numerical bounds.`:`Showing ${list.length} of 56 neutral triples. +1 permits a coupling and −1 predicts zero if the proposed rule is exact.`);
+}
+function neutral(){
+ const s=data.X[0],fields=s.fields.split(' '),signs=s.signs.split(' ');
+ const stat=(a,b)=>`<div><b>${a}</b> <span>${b}</span></div>`;
+ put('division',stat('≥ '+directed(s.required_lower,false,5),'for 8 required squares')+
+   stat('≤ '+directed(s.suppressed_upper,true,5),'for 8 small squares')+
+   stat('≥ '+Math.floor(+s.squared_ratio).toLocaleString('en-US')+'×','separation in |C|²'));
+ const core=data.N.filter(t=>+t.probe===1);
+ const cell=(i,j,k)=>{
+    const key=[i,j,k].sort((u,v)=>+u-Number(v)).join(' ');
+    const t=core.find(r=>r.triple===key);
+    return `<button type="button" class="${+t.required?'':'muted'}" data-t="${t.triple}"><strong>${cube(t.triple.split(' '))}</strong>${+t.required?'≥ '+directed(t.sq_lo,false,4):'≤ '+directed(t.sq_hi,true,3)}</button>`;
+ };
+ put('core',table(['Pair / k',...fields.map(k=>'k = '+k)],[[2,2],[2,3],[3,3]].map(([i,j])=>[eq(i,j),...fields.map(k=>cell(i,j,k))])));
+ const buttons=$('core').querySelectorAll('button');
+ function pick(key){
+    const row=core.find(t=>t.triple===key);
+    const fit=data.R.find(t=>t.triple===key);
+    buttons.forEach(t=>{t.classList.toggle('active',t.dataset.t===key);t.setAttribute('aria-pressed',String(t.dataset.t===key))});
+    put('neutralInfo',`<b>${cube(key.split(' '))}</b><span>|C|² ∈ ${interval(row.sq_lo,row.sq_hi,7)}</span><span>|C| ∈ ${interval(row.abs_lo,row.abs_hi,7)}</span><span>Fit |C| ≈ ${estimate(Math.abs(+fit.fit),7)}</span>`);
+ }
+ buttons.forEach(t=>['click','focus','mouseenter'].forEach(e=>t.addEventListener(e,()=>pick(t.dataset.t))));
+ pick('2 2 3');
+ const group=sign=>fields.filter((k,i)=>signs[i]===sign).map(k=>'ϕ'+idx(k)).join(', ');
+ put('neutralLabels',`+1 for ${group('1')} &nbsp; · &nbsp; −1 for ${group('-1')}`);
+ const other=data.N.filter(t=>!+t.probe),against=other.filter(t=>+t.product<0);
+ put('outsideCore',`Among the other 40 neutral triples, ${s.additional_positive} of the ${other.length-against.length} predicted to be allowed must be nonzero. Of the ${against.length} predicted to vanish, ${s.additional_conflicts} have positive lower bounds.`);
+ ['neutralSet','neutralProd','neutralArchive'].forEach(id=>$(id).onchange=neutralList);
+ $('saveNeutral').onclick=()=>csv('T1_six_neutral_scalars.csv',data.N);
+ neutralList();
+}
+
+
+basics();light();spin();totals();triples();neutral();signed();genus();audit();
+</script></body></html>

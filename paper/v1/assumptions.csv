@@ -1,0 +1,10 @@
+theory,c_low,c_low_open,c_high,symmetry,scalar_input
+T1,1,True,1.120,Z2 self-gauging,Scalar gap at least 0.05
+T1,1.115,False,1.119,Z2 self-gauging,At most four below 0.80
+T2,1.147,False,1.149,None imposed,13 fitted intervals below 2 (isolation unresolved)
+T3,1,True,1.163,SO(3)7 lines,At most one singlet below 2
+T3,1,True,1.163,SO(3)7 lines,At most 13 below 2 across all sectors
+T3,1,True,1.200,SO(3)7 lines,At most five below 0.75
+T3,1.161,False,1.163,SO(3)7 lines,Scalar gap at least 0.05
+T4+T5,1.170,False,1.172,Z2 gauging,"In each theory, two fitted intervals below 0.145, one scalar in [0.145,0.16) and at most one in [0.16,0.28)"
+T4+T5,1.170,False,1.172,Z2 gauging,"In each theory, three rounded intervals below 0.16 and at most one scalar in [0.16,0.28)"

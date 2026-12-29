@@ -1,0 +1,5 @@
+stage,count,retained,bits,batches,rows_checked,cells_or_bernstein_checks
+Sphere with four scalars,425,425,512–640,24,462,304365
+Rényi before expansion,584,583,640,4,584,243236
+Sphere with eleven scalars,574,574,512–672,64,621,1636884
+Rényi after expansion,584,583,640,4,584,243236

@@ -1,0 +1,17 @@
+plan,status,round,order,c_lo,c_hi,accepted,start,end,lo,hi,refined,t_min,t_max,min_c,max_c
+tube16_00x,outer,14,41,1.117513394765258,1.117537106462082,950,0,1/16,0,0.0625,outer,0,0.002046486207555,1.117513394765258,1.117537106462082
+tube16_01x,contradiction,11,37,,,487,1/16,1/8,0.0625,0.125,empty,,,,
+tube16_02x,contradiction,11,37,,,464,1/8,3/16,0.125,0.1875,empty,,,,
+tube16_03,contradiction,9,35,,,284,3/16,1/4,0.1875,0.25,empty,,,,
+tube16_04,contradiction,9,35,,,310,1/4,5/16,0.25,0.3125,empty,,,,
+tube16_05,contradiction,7,33,,,237,5/16,3/8,0.3125,0.375,empty,,,,
+tube16_06,contradiction,8,35,,,259,3/8,7/16,0.375,0.4375,empty,,,,
+tube16_07,contradiction,9,35,,,307,7/16,1/2,0.4375,0.5,empty,,,,
+tube16_08,contradiction,7,33,,,207,1/2,9/16,0.5,0.5625,empty,,,,
+tube16_09x,contradiction,11,37,,,372,9/16,5/8,0.5625,0.625,empty,,,,
+tube16_10x,contradiction,11,37,,,273,5/8,11/16,0.625,0.6875,empty,,,,
+tube16_11x,contradiction,11,37,,,253,11/16,3/4,0.6875,0.75,empty,,,,
+tube16_12x,contradiction,12,39,,,386,3/4,13/16,0.75,0.8125,empty,,,,
+tube16_13x,contradiction,12,39,,,393,13/16,7/8,0.8125,0.875,empty,,,,
+tube16_14x,contradiction,14,41,,,647,7/8,15/16,0.875,0.9375,empty,,,,
+tube16_15x18,outer,18,49,1.142824601937636,1.142893181647103,1428,15/16,1,0.9375,1,outer,0.990973827392587,1,1.142824601937636,1.142893181647103

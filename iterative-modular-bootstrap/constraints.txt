@@ -1,0 +1,6 @@
+# Versions for the current package. Historical replays used highspy 1.12.0.
+# CPython 3.12.3 on Linux
+numpy==1.26.4
+scipy==1.11.4
+highspy==1.13.1
+python-flint==0.9.0

@@ -1,0 +1,195 @@
+[
+  {
+    "id": "pair12",
+    "files": [
+      "pair12_1_2.json.gz"
+    ],
+    "inputs": [],
+    "sums": false
+  },
+  {
+    "id": "pairs",
+    "files": [
+      "pairs_1_3.json.gz",
+      "pairs_1_4.json.gz",
+      "pairs_2_3.json.gz",
+      "pairs_2_4.json.gz",
+      "pairs_3_4.json.gz"
+    ],
+    "inputs": [],
+    "sums": false
+  },
+  {
+    "id": "pair23_high",
+    "files": [
+      "pair23_high_2_3.json.gz"
+    ],
+    "inputs": [],
+    "sums": false
+  },
+  {
+    "id": "reuse",
+    "files": [
+      "reuse_1_2.json.gz",
+      "reuse_1_3.json.gz",
+      "reuse_1_4.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs"
+    ],
+    "sums": false
+  },
+  {
+    "id": "channels",
+    "files": [
+      "channels_2_3.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse"
+    ],
+    "sums": false
+  },
+  {
+    "id": "pair12_high",
+    "files": [
+      "pair12_high_1_2.json.gz"
+    ],
+    "inputs": [],
+    "sums": false
+  },
+  {
+    "id": "spins",
+    "files": [
+      "spins_2_3.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse",
+      "channels"
+    ],
+    "sums": false
+  },
+  {
+    "id": "pair13_high",
+    "files": [
+      "pair13_high_1_3.json.gz"
+    ],
+    "inputs": [],
+    "sums": false
+  },
+  {
+    "id": "wide12",
+    "files": [
+      "wide12_1_2.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse",
+      "channels",
+      "pair12_high"
+    ],
+    "sums": false
+  },
+  {
+    "id": "wide23",
+    "files": [
+      "wide23_2_3.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse",
+      "channels",
+      "pair12_high",
+      "spins"
+    ],
+    "sums": false
+  },
+  {
+    "id": "groups",
+    "files": [
+      "groups_1_2.json.gz",
+      "groups_2_3.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse",
+      "channels",
+      "pair12_high",
+      "spins",
+      "pair13_high"
+    ],
+    "sums": true
+  },
+  {
+    "id": "tight23",
+    "files": [
+      "tight23_2_3.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse",
+      "channels",
+      "pair12_high",
+      "spins",
+      "pair13_high",
+      "wide12",
+      "wide23"
+    ],
+    "sums": false
+  },
+  {
+    "id": "lights",
+    "files": [
+      "lights_1_3.json.gz",
+      "lights_1_4.json.gz",
+      "lights_2_4.json.gz",
+      "lights_3_4.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse",
+      "channels",
+      "pair12_high",
+      "spins",
+      "pair13_high",
+      "wide12",
+      "wide23"
+    ],
+    "sums": false
+  },
+  {
+    "id": "leading12",
+    "files": [
+      "leading12_1_2.json.gz"
+    ],
+    "inputs": [
+      "pair12",
+      "pairs",
+      "pair23_high",
+      "reuse",
+      "channels",
+      "pair12_high",
+      "spins",
+      "pair13_high",
+      "wide12",
+      "wide23"
+    ],
+    "sums": false
+  }
+]

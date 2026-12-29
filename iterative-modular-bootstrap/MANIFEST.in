@@ -1,0 +1,7 @@
+include constraints.txt
+recursive-include examples *.json
+recursive-include tests *.py *.json
+recursive-include docs *.md *.txt
+recursive-include results *.csv
+recursive-include scripts *.sbatch *.py
+recursive-include independent *.md *.cpp *.hpp *.py *.csv *.sbatch Makefile

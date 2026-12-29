@@ -1,0 +1,22 @@
+{
+  "c": "1.145",
+  "radius": "0.005",
+  "cut": "0.5",
+  "levels": [
+    {
+      "slot": 1,
+      "J": 0,
+      "multiplicity": 2,
+      "center": "0.115",
+      "radius": "0.005"
+    },
+    {
+      "slot": 2,
+      "J": 0,
+      "multiplicity": 2,
+      "center": "0.170",
+      "radius": "0.010"
+    }
+  ],
+  "currents": []
+}

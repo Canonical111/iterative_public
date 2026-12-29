@@ -1,0 +1,54 @@
+step,job,operation,reason,closed
+1,605771,Local scalar at 0.15,integer count,16
+1,605771,Local scalar at 0.15,negative count,3
+2,605771,Local scalar at 0.2,integer count,163
+2,605771,Local scalar at 0.2,negative count,35
+3,605771,Local scalar at 0.3,integer count,456
+3,605771,Local scalar at 0.3,negative count,212
+4,605771,Local scalar at 0.4,integer count,1546
+4,605771,Local scalar at 0.4,negative count,372
+5,605771,Local scalar at 0.1,integer count,206
+5,605771,Local scalar at 0.1,negative count,651
+6,605771,Twisted |J| = ½ at 0.75,negative count,2422
+7,605771,Odd |J| = 1 at 1.25,integer count,538
+7,605771,Odd |J| = 1 at 1.25,negative count,2054
+8,605771,Local scalar at 0.25,negative count,425
+9,605781,Even |J| = 1 at 1.5,negative count,4282
+10,605781,Twisted |J| = ½ at 0.6,negative count,583
+11,605821,"Round 1 · (9, 7)",negative count,1
+12,605821,"Round 2 · (13, 9)",common vacuum,1
+12,605821,"Round 2 · (13, 9)",impossible displacement,12
+12,605821,"Round 2 · (13, 9)",move slot 1,1
+12,605821,"Round 2 · (13, 9)",negative count,488
+13,605822,"Round 3 · (15, 11)",impossible displacement,2
+13,605822,"Round 3 · (15, 11)",negative count,155
+13,605822,"Round 3 · (15, 11)","nested count (0, -1)",57
+13,605822,"Round 3 · (15, 11)","nested count (0, 1)",22
+13,605822,"Round 3 · (15, 11)","nested count (1, 2)",37
+13,605822,"Round 3 · (15, 11)","nested count (2, -1)",35
+13,605822,"Round 3 · (15, 11)","nested count (2, 1)",2
+14,605845,Twisted |J| = ½ at 0.95,negative count,146
+15,605845,Odd |J| = 1 at 1.6,negative count,86
+16,605845,Twisted |J| = 3/2 at 1.85,negative count,990
+17,605845,Even |J| = 1 at 1.2,negative count,48
+18,605845,Local scalar at 0.5,integer count,14756
+18,605845,Local scalar at 0.5,negative count,4637
+19,605845,Twisted |J| = 3/2 at 1.7,negative count,442
+20,605845,Central charge bins of width 0.035,negative count,168
+21,605854,"Round 1 · (9, 7)",negative count,77
+22,605854,"Round 2 · (13, 9)",impossible displacement,5
+22,605854,"Round 2 · (13, 9)",negative count,282
+23,605866,"Round 3 · (15, 11)",negative count,43
+24,605878,Local scalar at 0.8,integer count,801
+24,605878,Local scalar at 0.8,negative count,339
+25,605878,Twisted |J| = ½ at 1.1,negative count,17
+26,605878,Odd |J| = 1 at 1.9,negative count,28
+27,605878,Even |J| = 1 at 1.9,negative count,19
+28,605878,Twisted |J| = 3/2 at 2.1,negative count,21
+29,605878,Local scalar at 0.6,negative count,14
+30,605878,Central charge bins of width 0.007,negative count,11
+31,605880,"Round 1 · (9, 7)",negative count,2
+32,605880,"Round 2 · (13, 9)",negative count,10
+33,605886,"Round 3 · (21, 15)","nested count (1, 2)",2
+34,605886,"Round 4 · (25, 19)",negative count,3
+35,605886,"Round 5 · (27, 21)",impossible displacement,1

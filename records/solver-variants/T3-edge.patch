@@ -1,0 +1,14 @@
+--- a/src/iterative_modular_bootstrap/proof.py
++++ b/src/iterative_modular_bootstrap/proof.py
+@@ -138,3 +138,10 @@
+         self.amin, self.amax = map(a, vac(st))
+-        assert 0 > self.amax and self.amin > -1
++        if vac(st)[1] == 0:
++            assert st.get("family") == "so37" and not st["gauge"]
++            assert len(st["known"]) == 1 and st["stage"] == 0
++            assert st.get("unranked") and Q(st["cut"]) == 0
++            assert -Q(3,1000) <= vac(st)[0] < 0
++            assert cand["kind"] == "move" and cand["key"] == [0]
++        else:
++            assert 0 > self.amax and self.amin > -1
+         # Unlisted long scalars can reach u0. The threshold for the

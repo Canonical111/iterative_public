@@ -1,0 +1,2 @@
+workers,stages,same_states,same_proofs,cpu,lp,check,proposal_misc,misc,lp_calls,wall,observed_ratio,lp_pct,check_pct,proposal_misc_pct,misc_pct
+6,12,12,12,6048.18598477499979,5265.867021473002128,576.7025379109998316,188.168976454997686,17.44744893600019626,56277,1033.039568319451084,5.059,87.065,9.535,3.111,0.288

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and identify the revision of the data you used."
+title: "Reconstructing 2D CFT Spectra with the Iterative Modular Bootstrap"
+type: software
+license: MIT
+authors:
+  - family-names: Zheng
+    given-names: Zechuan
+repository-code: "https://github.com/Canonical111/iterative_public"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Zheng
+      given-names: Zechuan
+  title: "Reconstructing 2D CFT Spectra with the Iterative Modular Bootstrap"
+  year: 2026
+  notes: "Manuscript"

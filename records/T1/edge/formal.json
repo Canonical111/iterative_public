@@ -1,0 +1,25 @@
+{
+  "c": "1+ envelope only",
+  "commutes": true,
+  "radial": {
+    "orders": [
+      0,
+      12
+    ],
+    "examples": 5
+  },
+  "compatible_closed_cells": {
+    "1/8": [
+      "bc10925d9e6d09fbda6",
+      "ba8bb98e9ffca5c7b4c",
+      "bb09887d60d900e65b4",
+      "b031940e96042199439",
+      "b89fc315e1e0619a9c2",
+      "b0bf26a117677ea0e08"
+    ],
+    "1/18": [
+      "b56a8d63ed1957d2d89",
+      "b73276f183523175939"
+    ]
+  }
+}
